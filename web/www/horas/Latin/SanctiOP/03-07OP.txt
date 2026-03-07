@@ -1,0 +1,44 @@
+[Officium]
+S. Thomæ de Aquino Confessoris et Ecclesiæ Doctoris
+
+[Rank]
+S. Thomæ de Aquino Confessoris et Ecclesiæ Doctoris;;Duplex I. classis;;6.0;;ex C5a
+
+[Rule]
+ex C5a;
+Psalmi Dominica
+Antiphonas horas
+9 lectiones
+
+[Name]
+Thoma
+
+[Oratio]
+@Sancti/03-07:Oratio
+
+[Lectio4]
+@Sancti/03-07:Lectio4_
+
+[Lectio5]
+@Sancti/03-07:Lectio5_
+
+[Lectio6]
+@Sancti/03-07:Lectio6
+
+[Lectio94]
+@Sancti/03-07:Lectio94
+
+[Ant 1]
+Adest dies lætítiæ, quo Thomas Doctor ínclitus fit civis cæli cúriæ, bina coróna prǽditus.
+
+[Ant 2]
+Aurum sub terra tégitur et lucérna sub módio, sed virtus Dei cérnitur miraculórum rádio.
+
+[Ant 3]
+Alma mater Ecclésia, Christi fundáta sánguine, sceptra conscéndit grándia, novi Doctóris lúmine.
+
+[Ant 4]
+Pressus vi dæmónii cito liberátur, raptu mersus flúvii vitæ restaurátur.
+
+[Ant 5]
+Tumor gulæ péllitur, leprósus mundátur, cæco lumen rédditur, claudo gressus datur.
