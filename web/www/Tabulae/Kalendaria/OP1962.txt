@@ -19,6 +19,7 @@
 03-01=03-01OP=St. Albinus, Bishop and Conf.=1=
 03-04=03-04=S. Casimiri=3
 03-06=XXXXX
+03-07=03-07OP=S. Thomæ de Aquino Confessoris O.P. et Ecclesiæ Doctoris=6
 03-10=XXXXX
 03-20=03-20OP=B. Ambrosi Sansedonii Confessoris OP=1
 03-28=XXXXX
