@@ -1,11 +1,5 @@
 [Officium]
-Dominica V Post Pentecosten
-
-[Rule]
-Gloria
-Credo
-Prefatio=Trinitate
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+5e dimanche après la Pentecôte
 
 [Introitus]
 !Ps 26:7; 62:9

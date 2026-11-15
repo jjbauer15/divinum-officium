@@ -14,6 +14,9 @@ Sub unica concl
 [Hymnus Vespera]
 @Sancti/02-22
 
+[HymnusM Vespera]
+@Sancti/02-22
+
 [Versum 1]
 @Sancti/02-22
 
@@ -28,6 +31,9 @@ Sub unica concl
 
 [Hymnus Matutinum]
 @Sancti/02-22:Hymnus Vespera
+
+[HymnusM Matutinum]
+@Sancti/02-22:HymnusM Vespera
 
 [Lectio1]
 @Sancti/02-22
@@ -88,10 +94,16 @@ Et dignum plane conféssio Petri præmium consecúta est, quia Dei Fílium in h�
 [Lectio8] (rubrica 1570)
 @Sancti/06-29
 
+[Lectio9]
+!Si festum transferri contigerit, et in illa die non occurat festum Simplex habens Lectionem propriam, tunc ex octava Lectione fiant duæ, quarum prior desinit ad signum ¶¶ (i.e., post « agnósceret »)
+
 [Responsory8]
 @Sancti/02-22
 
 [Hymnus Laudes]
+@Sancti/02-22
+
+[HymnusM Laudes]
 @Sancti/02-22
 
 [Versum 2]

@@ -1,11 +1,5 @@
 [Officium]
-Dominica de Passione
-
-[Rule]
-no Gloria
-Credo
-Prefatio=Quad5
-Suffragium=Ecclesiae,Papa;;
+Domingo de Pasión
 
 [Introitus]
 !Ps 42:1-2

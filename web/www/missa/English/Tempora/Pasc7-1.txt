@@ -1,11 +1,5 @@
 [Officium]
-Die II infra octavam Pentecostes
-
-[Rule]
-Gloria
-Sequentia
-Credo
-Prefatio=Spiritu
+Whit Monday
 
 [Introitus]
 !Ps. 80:17

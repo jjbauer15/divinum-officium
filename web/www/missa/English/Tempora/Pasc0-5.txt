@@ -1,11 +1,5 @@
 [Officium]
-Die VI infra octavam Paschae
-
-[Rule]
-ex Pasc0-0;
-Credo
-Sequentia
-Suffr=Ecclesiae,Papa;;
+Friday in Easter Week
 
 [Introitus]
 !Ps 77:53

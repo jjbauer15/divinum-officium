@@ -1,12 +1,6 @@
 [Officium]
 Feria Secunda infra Hebdomadam I in Quadragesima
 
-[Rule]
-no Gloria
-Credo
-Prefatio=Quad
-Suffragium=Sanctorum;Vivis;;
-
 [Introitus]
 !Sl 122:2
 v. Assim como os olhos dos escravos estão voltados para as mãos dos seus senhores, assim os nossos olhos estão voltados para o Senhor, nosso Deus, até que Ele tenha compaixão de nós. Tende compaixão de nós, Senhor, tende compaixão de nós.
@@ -31,7 +25,7 @@ V. Senhor, Deus dos exércitos, ouvi as súplicas dos vossos servos.
 !Sl 102:10
 O Lord, deal with us not according to our sins, nor requite us according to our crimes.
 !Sl 78:8-9
-V. Esquecei-Vos, Senhor, das nossas iniquidades passa- das, apressai-Vos em revestir-nos com vossas misericórdias, pois grande é a nossa miséria. (genuflectir)
+V. Esquecei-Vos, Senhor, das nossas iniquidades passadas, apressai-Vos em revestir-nos com vossas misericórdias, pois grande é a nossa miséria. (genuflectir)
 V. Auxiliai-nos, ó Deus, nosso Salvador, e, pela glória do vosso nome, livrai-nos, Senhor, e perdoai os nossos pecados por causa do vosso nome.
 
 [Evangelium]
@@ -57,7 +51,7 @@ $Per Dominum
 
 [Super populum]
 !Oração sobre o povo
-v. Oremos. 
+v. Oremos.
 v. Inclinai as vossas cabeças diante de Deus.
 v. Absolvei-nos, Senhor, Vos suplicamos, dos laços dos nossos pecados, e afastai propício os castigos que merecemos por causa deles.
 $Per Dominum

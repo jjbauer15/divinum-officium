@@ -1,10 +1,5 @@
 [Officium]
-Dominica III Post Pascha
-
-[Rule]
-Gloria
-Credo
-Suffr=Maria3;Ecclesiae,Papa;;
+Third Sunday after Easter
 
 [Introitus]
 !Ps 65:1-2

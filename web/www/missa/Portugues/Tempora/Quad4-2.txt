@@ -1,11 +1,6 @@
 [Officium]
 Feria Tertia infra Hebdomadam IV in Quadragesima
 
-[Rule]
-no Gloria
-Suffragium=Sanctorum;Vivis;;
-Super popul
-
 [Introitus]
 !Sl 54:2-3
 v. Ouvi, ó Deus, a minha oração e não desprezeis a minha súplica! Atendei-me e escutai-me. Estou amargurado, por causa do sofrimento que me aflige!
@@ -51,7 +46,7 @@ $Per Dominum
 
 [Super populum]
 !Oração sobre o povo
-v. Oremos. 
+v. Oremos.
 v. Inclinai as vossas cabeças diante de Deus.
 Tende piedade, Senhor, do vosso povo e aliviai-o propiciamente das contínuas tribulações que o afligem.
 $Per Dominum

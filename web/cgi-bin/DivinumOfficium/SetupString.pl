@@ -5,7 +5,7 @@ use utf8;
 #use warnings;
 use Carp;
 use DivinumOfficium::FileIO qw(do_read);
-use DivinumOfficium::Date qw(monthday);
+use DivinumOfficium::Date qw(monthday leapyear);
 
 # Read only global variables
 our $version, $datafolder;
@@ -30,6 +30,8 @@ my %subjects = (
   officio => sub { $dayname[1]; },
   ad => sub { our $missa ? 'missam' : our $hora; },
   mense => sub { our $month },    # mense is not perfect eg. 1 matches also 10 11 12
+  anno => sub { leapyear(our $year) ? 'bissextili' : 'communi' },
+  dioecesis => sub { our $dioecesis },
 
   # GABC subjects
   tonus => sub {$chantTone},
@@ -70,6 +72,7 @@ my %stopword_weights;
 my %backscoped_stopwords;
 my $stopwords_regex;
 my $scope_regex;
+my $conditional_regex;
 
 BEGIN {
   # Main stopwords. These have implicit backward scope.
@@ -104,6 +107,7 @@ BEGIN {
 	\b
 	)?
 	/ix;
+  $conditional_regex = qr/\(\s*($stopwords_regex\b)*(.*?)($scope_regex)?\s*\)/o;
 }
 
 # We have four types of scope (in each direction):
@@ -126,13 +130,6 @@ sub evaluate_conditional($) {
     $expression .= ($token =~ /[a-z_]/) ? "$conditional_values{$token}" : $token;
   }
   return eval $expression;
-}
-
-#*** conditional_regex()
-#	Returns a regex that matches conditionals, capturing stopwords,
-#	the condition itself and scope keywords, in that order.
-sub conditional_regex() {
-  return qr/\(\s*($stopwords_regex\b)*(.*?)($scope_regex)?\s*\)/o;
 }
 
 sub parse_conditional($$$) {
@@ -306,12 +303,21 @@ AUTEM: for (split /\baut\b/, $condition) {
   return ($vero = 0);
 }
 
+my $InclusionRegex = qr/^\s*\@
+([^\n:]+)?                    # Filename (self-reference if omitted).
+(?::([^\n:]+?))?              # Optional keywords.
+[^\S\n\r]*                    # Ignore trailing whitespace.
+(?::(.*))?                    # Optional substitutions.
+$
+\n?                           # Eat up to one newline.
+/mx;
+
 #*** setupstring_parse_file($fullpath, $basedir, $lang)
 # Loads the database file from $fullpath and returns a reference to
 # a hash whose keys are the section headings and whose values are
 # their contents. $basedir and $lang are used for inclusions only.
 sub setupstring_parse_file($$$) {
-  my ($fullpath, $basedir, $lang) = @_;
+  my ($fullpath, $fname, $lang) = @_;
 
   my @filelines = do_read($fullpath) or return '';
 
@@ -320,7 +326,6 @@ sub setupstring_parse_file($$$) {
 
   # Regex for matching conditionals, which we shall embed into our own
   # regexes for parsing lines.
-  my $conditional_regex = conditional_regex();
   my %sections;
   my $key = '__preamble';
   my $use_this_section = 1;
@@ -328,7 +333,7 @@ sub setupstring_parse_file($$$) {
   foreach my $line (@filelines) {
 
     # Check for a new section.
-    if ($line =~ /$sectionregex(?:\s*$conditional_regex)?/o) {
+    if (substr($line, 0, 1) eq '[' && $line =~ /$sectionregex(?:\s*$conditional_regex)?/o) {
 
       # If we have a conditional clause, it had better be true.
       my $section_condition = $3;
@@ -343,6 +348,16 @@ sub setupstring_parse_file($$$) {
         $use_this_section = 0;
       }
     } elsif ($use_this_section) {
+
+      # Fill missing info in substitute rules
+
+      $line =~ s/$InclusionRegex/
+      '@' .
+      ($1 || $fname) . ':' .   # Filename.
+      ($2 || $key) .           # Keyword.
+      ($3 ? ":$3" : '');       # Substitutions.
+      /ge if (substr($line, 0, 1) eq '@') && $key ne '__preamble';
+
       push @{$sections{$key}}, $line;
     }
   }
@@ -356,20 +371,19 @@ sub setupstring_parse_file($$$) {
   return \%sections;
 }
 
+my $blankline_regex = qr/^\s*_?\s*$/;
+
 ### process_conditional_lines(@lines)
 # Returns the array resulting from processing conditional directives in the
 # array @lines of lines.
 sub process_conditional_lines {
 
-  my $conditional_regex = conditional_regex();
   my @output;
   use constant 'COND_NOT_YET_AFFIRMATIVE' => 0;
   use constant 'COND_AFFIRMATIVE' => 1;
   use constant 'COND_DUMMY_FRAME' => 2;
   my @conditional_stack = ([COND_AFFIRMATIVE, SCOPE_NEST]);
   my @conditional_offsets = (-1);
-  my $blankline_regex = qr/^\s*_?\s*$/;
-  my $conditional_regex = conditional_regex();
 
   foreach (@_) {
 
@@ -478,7 +492,7 @@ sub process_conditional_lines {
 sub do_inclusion_substitutions(\$$) {
   my ($text, $subs) = @_;
 
-  while ($subs =~ m{(?:s/(?<s>[^/]*)/(?<r>[^/]*)/(?<f>[gism]*))|(?:(?<n>\!?)(?<b>\d+)(-(?<e>\d+))?)}g) {
+  while ($subs =~ m{(?:s/(?<s>[^/]*)/(?<r>[^/]*)/(?<f>[gism]*))|(?:(?<n>\!?)(?<b>\d+)(-(?<e>\d+))?)}go) {
     if ($+{b}) {
       my $s = $+{b} - 1;
       my $l = $+{e} ? $+{e} - $s : 1;
@@ -505,7 +519,7 @@ sub get_loadtime_inclusion($$$$$$$) {
 
   # Adjust offices of apostles & martyrs in Paschaltide to use the special common.
   # Github #525: Safeguard against infinite loops: exclude Hymnus, Oratio, and Lectio which are partially copied from "extra Tempus Paschalis"
-  if ( $dayname[0] =~ /Pasc/i
+  if ( index($dayname[0], 'Pasc') >= 0
     && !$missa
     && $callerfname !~ /C[123]/
     && $section !~ /Hymnus|Oratio|Lectio|Secreta|Postcommunio|Versum/i)
@@ -526,37 +540,157 @@ sub get_loadtime_inclusion($$$$$$$) {
   return "$ftitle:$section is missing!";
 }
 
+my %_cache_latin_name;
+
+#*** setupstring_layers($lang, $ofname)
+# Resolves a (language, file name) pair into the four values that setupstring()
+# needs to locate the file on disk: the language directory, the file name, the
+# base directory and the resulting path. Kept separate so that a caller can ask
+# "where would this language's own copy of this file live?" without loading and
+# merging every layer above it.
+# Returns ($lang, $fname, $basedir, $fullpath).
+sub setupstring_layers($$) {
+
+  my ($lang, $ofname) = @_;
+  my $fname = $ofname;
+  my $basedir = our $datafolder;
+
+  if ((my $i = index($lang, '../missa')) >= 0) {    # For Monastic look-up of Evangelium, prevent __preamble from
+    $lang = substr($lang, $i + 9);                  # horas file to contaminate missa structure which could lead
+    $basedir =~ s/horas/missa/g;                    # to infinite cycles github #525
+  }
+
+  # modifies $fname if fallback to Roman folder from Monastic or OP is used in Latin
+  if (exists($_cache_latin_name{$ofname})) {
+    $fname = $_cache_latin_name{$ofname};
+  } else {
+    checklatinfile(\$fname);
+    $_cache_latin_name{$ofname} = $fname;
+  }
+
+  # missa uses comments and Commune files from horas dir
+  $basedir =~ s/missa/horas/g
+    if (index($basedir, 'missa') >= 0 && $fname =~ /Comment.txt$|C\d/)
+    || (!(-e "$basedir/$lang/$fname") && -e "$basedir/../horas/$lang/$fname");
+
+  return ($lang, $fname, $basedir, "$basedir/$lang/$fname");
+}
+
+#*** section_in_own_layer($lang, $ofname, $section)
+# Answers whether the translation in $lang has a section of its own for
+# $section in $ofname, i.e. whether the text it contributes is really written in
+# $lang rather than borrowed from the fallback language or from Latin. A section
+# that is only another @-inclusion does not count: the question is whether the
+# translation exists here, not whether it delegates somewhere.
+# Self-references must be passed as $ofname; callers normalize an empty
+# reference target to the file being merged.
+sub section_in_own_layer($$$) {
+
+  my ($lang, $ofname, $section) = @_;
+
+  return 0 if !$lang || $lang eq 'Latin' || !$ofname;
+  $ofname .= '.txt' unless $ofname =~ /\.txt$/;
+
+  my ($l, $f, $fullpath) = (setupstring_layers($lang, $ofname))[0, 1, 3];
+
+  return 0 unless -e $fullpath;
+  my $own = setupstring_parse_file($fullpath, $f =~ s/\.txt$//r, $l);
+  return 0 unless exists $own->{$section};
+  return 0 if $own->{$section} !~ /\S/;
+  return 0 if $own->{$section} =~ /^\s*\@[^\n]*\s*$/m;
+  return 1;
+}
+
+#*** pure_inclusion($text)
+# True when the body of a section is nothing but @-inclusion directives, i.e.
+# the section does not carry a text of its own but points at other propers.
+# Leading !-rubric lines are the section's own scripture citation, and the
+# referenced section brings a citation of its own, so they are not held against
+# it. Blank lines are ignored. A section carrying any other line is not a bare
+# reference.
+sub pure_inclusion($) {
+  my ($text) = @_;
+  return 0 unless defined $text;
+  return 1 if $text =~ /^(?:(?:\s*![^\n]*\n|[^\S\n]*\n)*\s*\@[^\n]*(?:\n(?:\s*\@[^\n]*))*)\s*$/s;
+  return 0;
+}
+
+#*** prefer_latin_inclusion(\%new, \%base, $calledlang, $latinlang, $ofname)
+# The fallback language is allowed to translate a proper by writing the text out
+# in full where Latin only holds a reference to another proper. When the
+# requested language has nothing of its own for that section, taking the
+# fallback's text drops the requested language out of a proper it does have
+# elsewhere - so before doing that, look at the Latin section: if it is a bare
+# reference and the proper it points at exists in the requested language, keep
+# the reference instead, so that it resolves in the requested language.
+# A section may consist of several @-directives; every one of them then has to
+# be satisfiable in the requested language, otherwise the whole section is left
+# to the fallback language.
+# The references are carried over together with their substitutions: they encode
+# data transforms (stripping psalm numbers, renumbering) that must survive
+# whichever language the reference resolves in.
+# Every structural key is left to the fallback language, and a reference the
+# requested language cannot satisfy is left alone as well.
+sub prefer_latin_inclusion {
+
+  my ($new, $base, $calledlang, $latinlang, $ofname) = @_;
+
+  return unless $calledlang && $calledlang ne $latinlang;
+  return unless %$base;
+
+  my $latin_sections = setupstring($latinlang, $ofname, 'resolve@' => RESOLVE_NONE);
+  return unless %$latin_sections;
+
+  # An @-directive names its file without the extension.
+  (my $selfname = $ofname) =~ s/\.txt$//;
+
+  # Sections whose value drives day selection, ranking, rule guards or the
+  # display name. These are never taken from the Latin layer by reference: their
+  # fallback-language value is the meaningful one.
+  my $not_a_proper = qr/^(?:__preamble|Rank|Officium|Name)$/;
+
+  foreach my $key (keys %$base) {
+    next if $key =~ $not_a_proper;
+    next if $new->{$key};
+    next unless pure_inclusion($latin_sections->{$key});
+
+    # Only worth it if every referenced proper is actually present in the
+    # requested language; otherwise the fallback translation is all there is.
+    my @refs;
+
+    for my $line (split /\n/, $latin_sections->{$key}) {
+      next if $line =~ /^\s*$/;
+      next if $line =~ /^\s*!/;
+      unless ($line =~ /$InclusionRegex/) { @refs = (); last; }
+      my ($file, $section) = ($1 || $selfname, $2 || $key);
+      unless (section_in_own_layer($calledlang, $file, $section)) { @refs = (); last; }
+      push @refs, $line;
+    }
+    next unless @refs;
+
+    # The fallback language already satisfies the section by reference, with
+    # substitutions of its own: it resolves in the requested language as it is,
+    # so taking the Latin reference would only replace its language-adapted
+    # substitutions (e.g. names) with the Latin ones.
+    next if pure_inclusion($base->{$key});
+
+    $new->{$key} = join("\n", @refs) . "\n";
+  }
+}
+
 #*** setupstring($lang, $fname, %params)
 # Loads the database file from path "$basedir/$lang/$fname" through
 # the cache. Inclusions are performed according to the value of
 # $params{'resolve@'}. If omitted, the default is RESOLVE_ALL.
 sub setupstring($$%) {
-  my ($lang, $fname, %params) = @_;
-  my $basedir = our $datafolder;
-  my $calledlang = $lang;
+
+  my ($calledlang, $ofname, %params) = @_;
   our $error;
 
-  if ($lang =~ /\.\.\/missa\/(.+)/) {    # For Monastic look-up of Evangelium, prevent __preamble from
-    $lang = $1;                          # horas file to contaminate missa structure which could lead
-    $basedir =~ s/horas/missa/g;         # to infinite cycles github #525
-  }
+  my ($lang, $fname, $basedir, $fullpath) = setupstring_layers($calledlang, $ofname);
 
-  if ($fname =~ /Comment.txt$|C\d(?![3-9])[a-z]?/) {
-    $basedir =~ s/missa/horas/g;         # missa uses comments from horas dir
-  }
-
-  checklatinfile(\$fname);    # modifies $fname if fallback to Roman folder from Monastic or OP is used in Latin
-
-  my $fullpath = "$basedir/$lang/$fname";
   our ($missa);
-  my $inclusionregex = qr/^\s*\@
-	([^\n:]+)?                    # Filename (self-reference if omitted).
-	(?::([^\n:]+?))?              # Optional keywords.
-	[^\S\n\r]*                    # Ignore trailing whitespace.
-	(?::(.*))?                    # Optional substitutions.
-	$
-	\n?                           # Eat up to one newline.
-	/mx;
+
   our $version;
 
   $setupstring_caches_by_version{$version} = {} unless (exists $setupstring_caches_by_version{$version});
@@ -568,12 +702,18 @@ sub setupstring($$%) {
 
     # Not yet in cache, so open it and add it.
     my ($base_sections, $new_sections) = ({}, {});
+    my $latinlang = $calledlang =~ /\.\.\/missa/ ? '../missa/Latin' : 'Latin';
 
-    if ($lang eq $main::langfb) {
+    # The Latin-reference rule only makes sense for a language which is neither
+    # Latin itself nor the fallback language: for those the layer below already
+    # *is* Latin, so there is nothing to prefer and their own pages must not
+    # change.
+    my $check_latin_inclusion = ($lang && $lang ne 'Latin' && $lang ne $main::langfb && $lang !~ /-/);
+
+    if ($lang eq $main::langfb && $lang ne 'Latin') {
 
       # fallback langauage layers on top of Latin.
-      my $baselang = $calledlang =~ /\.\.\/missa/ ? '../missa/Latin' : 'Latin';
-      $base_sections = setupstring($baselang, $fname, 'resolve@' => RESOLVE_NONE);
+      $base_sections = setupstring($latinlang, $fname, 'resolve@' => RESOLVE_NONE);
     } elsif ($lang =~ /-/) {
 
       # If $lang contains dash, the part before the last dash is taken as a new fallback
@@ -588,19 +728,26 @@ sub setupstring($$%) {
     }
 
     # Get the top layer.
-    $new_sections = setupstring_parse_file($fullpath, $basedir, $lang) if (-e $fullpath);
+    $new_sections = setupstring_parse_file($fullpath, $fname =~ s/\.txt$//r, $lang) if (-e $fullpath);
 
     if (%$new_sections) {
 
       # Fill in missing "pre-Urban hymn translations to avoid being overwritten by Latin
       # GABC: deactivated as pre-Urban Hymnody should not be overwritten by post-Urban at all
-      foreach my $seckey (keys(%{$new_sections})) {
-        if ($seckey =~ /Hymnus(.*?) (.*)/) {
-          unless ($lang =~ /gabc/i || exists(${$new_sections}{"Hymnus$1M $2"})) {
-            ${$new_sections}{"Hymnus$1M $2"} = ${$new_sections}{$seckey};
+      unless ($lang =~ /^Latin(?:-gabc)?$/) {
+        foreach my $seckey (keys(%{$new_sections})) {
+          if ($seckey =~ /^Hymnus (.*)/ && !exists(${$new_sections}{"HymnusM $1"})) {
+            ${$new_sections}{"HymnusM $1"} = ${$new_sections}{$seckey};
           }
         }
       }
+
+      # The fallback language may have written out a proper in full where Latin
+      # only refers to another one; prefer the Latin reference when it resolves
+      # in the language we are actually rendering. This has to happen before the
+      # layer below is merged in, while the gaps are still gaps.
+      prefer_latin_inclusion($new_sections, $base_sections, $calledlang, $latinlang, $fname)
+        if $check_latin_inclusion;
 
       # Fill in the missing things from the layer below.
       unless (${$new_sections}{'__preamble'} eq ${$base_sections}{'__preamble'}) {
@@ -625,7 +772,14 @@ sub setupstring($$%) {
       }
 
     } else {
-      $new_sections = $base_sections;
+
+      # No file of its own: the fallback language provides everything, but a
+      # Latin reference to a proper the fallback wrote out in full can still be
+      # satisfied in the requested language, so let it win where it can.
+      $new_sections = {};
+      prefer_latin_inclusion($new_sections, $base_sections, $calledlang, $latinlang, $fname)
+        if $check_latin_inclusion;
+      ${$new_sections}{$_} ||= ${$base_sections}{$_} foreach (keys(%{$base_sections}));
     }
     return '' unless %$new_sections;
 
@@ -639,9 +793,9 @@ sub setupstring($$%) {
 
   # Do whole-file inclusions.
   unless ($params{'resolve@'} == RESOLVE_NONE) {
-    while ($sections{'__preamble'} =~ /$inclusionregex/gc) {
+    while (index($sections{'__preamble'}, '@') >= 0 && $sections{'__preamble'} =~ /$InclusionRegex/gc) {
       my $incl_fname .= "$1.txt";
-      if ($fullpath =~ /$incl_fname/) { warn "Cyclic dependency in whole-file inclusion: $fullpath"; last; }
+      if (index($fullpath, $incl_fname) >= 0) { warn "Cyclic dependency in whole-file inclusion: $fullpath"; last; }
       my $incl_sections =
         setupstring($calledlang, $incl_fname, 'resolve@' => RESOLVE_WHOLEFILE)
         ;    # ensure daisy-chain (especially for Monastic)
@@ -655,19 +809,24 @@ sub setupstring($$%) {
     # Iterate over all sections, resolving inclusions. We make sure we
     # do [Rule] first, if it exists: we need to use the rule to work
     # out some subsequent substitutions.
-    foreach my $key ((exists $sections{'Rule'}) ? 'Rule' : (), sort(keys(%sections))) {
-      if ( ($key !~ /Commemoratio/ && ($key !~ /LectioE|Evangelium/i || $sections{$key} =~ /Commune/))
+    foreach my $key ((exists $sections{'Rule'}) ? 'Rule' : (), keys(%sections)) {
+      if (
+        (
+          index($key, 'Commemoratio') < 0
+          && (index($key, 'LectioE') < 0 && index($key, 'Evangelium') < 0 || index($sections{$key}, 'Commune') >= 0)
+        )
         || $missa
-        || $basedir =~ /missa/)
-      {
+        || index($basedir, 'missa') >= 0
+      ) {
         my $iiij = 0;
         my $iiiT = $sections{$key};
 
         while (
-          $sections{$key} =~ s/$inclusionregex/
+          index($sections{$key}, '@') >= 0
+          && $sections{$key} =~ s/$InclusionRegex/
 				get_loadtime_inclusion(\%sections, $basedir, $calledlang,
 				$1,             # Filename.
-				$2 ? $2 : $key, # Keyword.
+				$2 || $key,     # Keyword.
 				$3,             # Substitutions.
 				$fname)         # Caller's filename.
 				/ge
@@ -681,23 +840,14 @@ sub setupstring($$%) {
         }
       }
     }
-  } else {
-
-    # We're not resolving section inclusions, but we still need to parse
-    # them to fill in implicit file- and section names, so that
-    # daisy-chained references will work as expected.
-    my ($fbasename) = ($fname =~ /(.*)\.txt/);
-
-    foreach my $key (keys %sections) {
-      $sections{$key} =~ s/$inclusionregex/
-			'@' .
-			($1 ? $1 : $fbasename) . ':' .   # Filename.
-			($2 ? $2 : $key) .               # Keyword.
-			($3 ? ":$3" : '') .              # Substitutions.
-			"\n"
-			/ge;
-    }
   }
+
+  # Safeguard [Rank] to allow changing Rank and inherit Officium via section inclusions
+  if (exists($sections{'Officium'})) {
+    $sections{'Officium'} =~ s/\s+$//;
+    $sections{'Rank'} =~ s/^.*?;;/$sections{'Officium'};;/;
+  }
+
   return \%sections;
 }
 
@@ -744,24 +894,24 @@ sub officestring($$;$) {
   my $m = 0;
   my $w = 0;
   if ($monthday =~ /([0-9][0-9])([0-9])\-[0-9]/) { $m = $1; $w = $2; }
-  my @weeks = ('I.', 'II.', 'III.', 'IV.', 'V.');
+
+  my %comment = %{setupstring($lang, 'Psalterium/Comment.txt')};
 
   if ($m) {
-    my %m = %{setupstring($lang, 'Psalterium/Comment.txt')};
-    my @months = split("\n", $m{Menses});
+    my @months = split("\n", $comment{Menses});
     $m = $months[$m - 8];
   }
-  if ($w) { $w = $weeks[$w - 1]; }
+
+  if ($w) {
+    my @weeks = split("\n", $comment{Hebdomadae});
+    $w = $weeks[$w - 1];
+  }
   $rank[0] .= " $w $m";
   $s{Rank} = join(';;', @rank);
   my %m = %{setupstring($lang, subdirname('Tempora', $version) . "$monthday.txt")};
 
   foreach my $key (keys %m) {
-    if (($version =~ //i && $key =~ /Rank/i)) {
-      ;
-    } else {
-      $s{$key} = $m{$key};
-    }
+    $s{$key} = $m{$key};
   }
   return \%s;
 }
@@ -774,7 +924,7 @@ sub checkfile {
   my $file = shift;
   our $datafolder;
 
-  my $redirect = $datafolder =~ /missa/i && $file =~ /C1[a-z]?/ ? '/../horas' : '';
+  my $redirect = index($datafolder, "missa") >= 0 && $file =~ /C1[a-z]?/ ? '/../horas' : '';
 
   if (-e "$datafolder$redirect/$lang/$file") {
     return "$datafolder$redirect/$lang/$file";
@@ -784,8 +934,27 @@ sub checkfile {
     return checkfile($temp, $file);
   } elsif (-e "$datafolder$redirect/$main::langfb/$file") {
     return "$datafolder$redirect/$main::langfb/$file";
-  } else {
+  } elsif ($redirect || $datafolder =~ /horas/i) {
     return "$datafolder$redirect/Latin/$file";
+  } else {
+
+    # While Commune files get auto-re-directed from missa to horas, for all other files we use
+    # a dynamic re-direction if and only if the corresponding missa file does not exist.
+    # By checking this re-direct last, a vernacular file in the corresponding horas folder is not taking
+    # precedence over a fallback language file in the missa directories.
+    $redirect = '/../horas';
+
+    if (-e "$datafolder$redirect/$lang/$file") {
+      return "$datafolder$redirect/$lang/$file";
+    } elsif ($lang =~ /-/) {
+      my $temp = $lang;
+      $temp =~ s/-[^-]+$//;
+      return checkfile($temp, $file);
+    } elsif (-e "$datafolder$redirect/$main::langfb/$file") {
+      return "$datafolder$redirect/$main::langfb/$file";
+    } else {
+      return "$datafolder$redirect/Latin/$file";
+    }
   }
 }
 
@@ -796,12 +965,14 @@ sub checklatinfile {
   our $datafolder;
   my $txt = $file =~ s/\.txt$// ? '.txt' : '';
 
-  my $redirect = $datafolder =~ /missa/i && $file =~ /C1[a-z]?/ ? '/../horas' : '';
+  my $redirect = index($datafolder, "missa") >= 0 && $file =~ /C1[a-z]?/ ? '/../horas' : '';
 
   # Hierarchy for Folder dependency:
+  # Roman Missa => Roman Horas
   # OCist => OSB (a.k.a. "M")
   # OSB & OP => Roman
   -e "$datafolder$redirect/Latin/$file.txt"
+    || -e "$datafolder/../horas/Latin/$file.txt"
     || $file =~ s/(Sancti|Tempora|Commune)(?:Cist)(.*)/$1M$2/
     && (-e "$datafolder$redirect/Latin/$file.txt")
     && ($$file_ref = "$file$txt")

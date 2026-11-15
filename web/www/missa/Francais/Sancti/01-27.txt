@@ -1,12 +1,8 @@
 [Officium]
-S. Joannis Chrysostomi Episcopi Confessoris et Ecclesiæ Doctoris
+St Jean Chrysostome, Évêque, Confesseur et Docteur de l’Église
 
 [Name]
 Jean Chrysostome
-
-[Oratio]
-Que la grâce céleste fasse croître, nous vous en prions Seigneur, votre Eglise que vous avez voulu illuminer par les glorieux mérites et les enseignement du bienheureux Jean Chrysostome, votre Confesseur et Docteur.
-$Per Dominum
 
 [Introitus]
 !Eccli 15:5
@@ -15,6 +11,10 @@ v. Au milieu de l’Église, il a ouvert la bouche, et le Seigneur l’a rempli 
 Il est bon de louer le Seigneur et de chanter votre nom, ô Très-Haut.
 &Gloria
 v. Au milieu de l’Église, il a ouvert la bouche, et le Seigneur l’a rempli de l’esprit de sagesse et d’intelligence, et il l’a revêtu de la robe de gloire.
+
+[Oratio]
+Que la grâce céleste fasse croître, nous vous en prions Seigneur, votre Eglise que vous avez voulu illuminer par les glorieux mérites et les enseignement du bienheureux Jean Chrysostome, votre Confesseur et Docteur.
+$Per Dominum
 
 [Lectio]
 Léctio Epístolæ beáti Pauli Apóstoli ad Timótheum.

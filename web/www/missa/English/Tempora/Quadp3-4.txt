@@ -1,11 +1,5 @@
 [Officium]
-Feria V post Cineres
-
-[Rule]
-no Gloria
-Prefatio=Quad
-Suffragium=Sanctorum;Vivis;;
-Super populum
+Thursday after Ash Wednesday
 
 [Introitus]
 !Ps 54:17-23

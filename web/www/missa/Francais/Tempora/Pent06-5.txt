@@ -1,6 +1,2 @@
 [Officium]
-Feria sexta infra Hebdomadam VI post Octavam Pentecostes
-
-[Rule]
-Oratio Dominica
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+Vendredi de la 6e semaine après l’Octave de la Pentecôte

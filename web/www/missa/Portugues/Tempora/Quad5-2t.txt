@@ -1,12 +1,6 @@
 [Officium]
 Feria Tertia infra Hebdomadam Passionis
 
-[Rule]
-no Gloria
-Suffragium=Ecclesiae,Papa;;
-Prefatio=Quad5
-Super popul
-
 [Introitus]
 !Sl 26:14
 v. Esperai no Senhor; procedei com firmeza e o vosso coração será confortado. Esperai, pois, no Senhor.
@@ -51,7 +45,7 @@ $Per Dominum
 
 [Super populum]
 !Oração sobre o povo
-v. Oremos. 
+v. Oremos.
 v. Inclinai as vossas cabeças diante de Deus.
 v. Vos suplicamos, Senhor, concedei-nos a graça da perseverança no cumprimento da vossa vontade, para que em nossos dias o povo, que Vos serve, cresça em número e em merecimentos.
 $Per Dominum

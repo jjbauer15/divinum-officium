@@ -1,10 +1,5 @@
 [Officium]
-Feria Tertia infra Hebdomadam I post Octavam Pentecostes
-
-[Rule]
-no Gloria
-no Credo
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+Mardi de la 1re semaine après l’Octave de la Pentecôte
 
 [Oratio]
 @Tempora/Pent01-1:Oratio

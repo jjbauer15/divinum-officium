@@ -1,11 +1,5 @@
 [Officium]
-Dominica III in Quadragesima
-
-[Rule]
-no Gloria
-Credo
-Prefatio=Quad
-Suffragium=Sanctorum;Vivis;;
+Third Sunday of Lent
 
 [Introitus]
 !Ps 24:15-16

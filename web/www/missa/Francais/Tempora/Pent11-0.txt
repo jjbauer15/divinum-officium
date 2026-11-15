@@ -1,11 +1,5 @@
 [Officium]
-Dominica XI Post Pentecosten
-
-[Rule]
-Gloria
-Credo
-Prefatio=Trinitate
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+11e dimanche après la Pentecôte
 
 [Introitus]
 !Ps 67:6-7; 67:36

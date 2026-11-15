@@ -3,6 +3,11 @@
 [Officium]
 @Sancti/09-29
 
+[Rank]
+;;Duplex I classis;;6;;ex Sancti/05-08
+(sed rubrica tridentina)
+;;Duplex II classis;;5;;ex Sancti/05-08
+
 [Rule]
 12 lectiones
 Psalmi Dominica
@@ -10,17 +15,17 @@ Psalmi Dominica
 [Ant Vespera] (rubrica cisterciensis)
 @Sancti/09-29
 
-[Responsory Vespera 1] (rubrica Barroux)
-@Sancti/05-08:Responsory3
-
 [Responsory Vespera] (rubrica cisterciensis)
 @Sancti/08-06:Responsory Laudes
+
+[Responsory Vespera 1] (rubrica Barroux)
+@Sancti/05-08:Responsory3
 
 [Hymnus Matutinum]
 @:HymnusM Vespera
 
 [AntMatutinumM]
-Sancte Míchaël Archángele, defénde nos in proélio, * ut non pereámus in treméndo judício, allelúja.;;89
+Sancte Míchaël Archángele, defénde nos in prœ́lio, * ut non pereámus in treméndo judício, allelúja.;;89
 Stetit Angelus juxta aram templi, * habens thuríbulum áureum in manu sua.;;98
 Benedícite Dóminum, omnes Angeli ejus: * benedícite, minístri ejus, qui fácitis voluntátem ejus: † benedícite Dóminum.;;102
 

@@ -1,13 +1,7 @@
 @Tempora/Pent23-0
 
 [Officium]
-Dominica XXIV et ultima Post Pentecosten
-
-[Rule]
-Gloria
-Credo
-Prefatio=Trinitate
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+Domingo XXIV y último después de Pentecostés
 
 [Oratio]
 Mueve, Señor, los corazones de tus fieles, para que, ejecutando con más fervor el fruto de tu divina obra, alcancen mayores auxilios de tu piedad.

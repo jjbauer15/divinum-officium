@@ -1,6 +1,2 @@
 [Officium]
-Feria secunda infra Hebdomadam V post Octavam Pentecostes
-
-[Rule]
-Oratio Dominica
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+Lundi de la 5e semaine après l’Octave de la Pentecôte

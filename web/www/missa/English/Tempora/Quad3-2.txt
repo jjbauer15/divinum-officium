@@ -1,10 +1,5 @@
 [Officium]
-Feria Tertia infra Hebdomadam III in Quadragesima
-
-[Rule]
-no Gloria
-Suffragium=Sanctorum;Vivis;;
-Super popul
+Tuesday in the Third Week of Lent
 
 [Introitus]
 !Ps 16:6-8

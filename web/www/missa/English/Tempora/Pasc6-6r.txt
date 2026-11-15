@@ -1,12 +1,5 @@
 [Officium]
-Sabbato in Vigilia Pentecostes
-
-[Rule]
-Gloria
-omit Commemoratio
-no Credo
-Prefatio=Spiritu
-Suffr=Maria3;Ecclesiae,Papa;;
+Saturday, Vigil of Pentecost
 
 [Introitus]
 !Ez. 36:23-26.

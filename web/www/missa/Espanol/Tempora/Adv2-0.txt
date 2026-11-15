@@ -1,10 +1,5 @@
 [Officium]
-Dominica II Adventus
-
-[Rule]
-no Gloria
-Credo
-Suffr=Maria1;Ecclesiae,Papa;;
+Domingo II de Adviento
 
 [Introitus]
 !Isa 30:30

@@ -1,6 +1,2 @@
 [Officium]
-Feria tertia infra Hebdomadam III post Octavam Pentecostes
-
-[Rule]
-Oratio Dominica
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+Mardi de la 3e semaine après l’Octave de la Pentecôte

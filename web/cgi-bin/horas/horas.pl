@@ -224,14 +224,14 @@ sub Septuagesima_vesp {
 # Determines whether the Gloria at the end of the psalms should be omitted
 # owing to the Triduum.
 sub triduum_gloria_omitted() {
-  our (@dayname, $dayofweek, $tvesp);
+  our (@dayname, $dayofweek, $vespera);
 
   # TODO: A much more elegant check would be to see what *today's office* is,
   # checking for Quad6-[456], but this information is not reliably available.
   return
        $dayname[0] =~ /Quad6/i
     && $dayofweek > 3
-    && $tvesp != 1;
+    && $vespera != 1;
 }
 
 #*** getantcross($psalmline, $antline)
@@ -240,7 +240,7 @@ sub triduum_gloria_omitted() {
 sub getantcross {
 
   my $psalmline = shift;
-  my $antline = shift;
+  my $antline = depunct(shift);    # remove punctuation immediately to not fail for French
   my @psalmline = split(' ', $psalmline);
   my @antline = split(' ', $antline);
   my $pind = 0;
@@ -254,10 +254,17 @@ sub getantcross {
     my $item1 = $psalmline[$pind];
     $pind++;
     $item1 = depunct($item1);
-    if (!$item1) { next; }
+
+    if (!$item1) {
+
+      # keep the punctuation (i.e., asterisk).
+      $psalmline .= " $psalmline[$pind-1]";
+      next;
+    }
+
     my $item2 = $antline[$aind];
     $aind++;
-    $item2 = depunct($item2);
+    $item2 = $item2;
     if (!$item2) { $pind--; next; }
     if ($item1 !~ /$item2/i) { return $psalmline1; }
     $psalmline .= " $psalmline[$pind-1]";
@@ -558,7 +565,8 @@ sub canticum {
 
   # Solemn vespers, i.e., on Duplex I. classis get the Magnificat in the solemn tone
   # The Benedictus in Tenebrae get their solemn tone in the database
-  $canticaTone =~ s/^(\d)/solemn$1/ if $hora eq 'Vespera' && $chantTone =~ /^solemnis|resurrectionis/;
+  $canticaTone =~ s/^(\d)/solemn$1/
+    if $hora eq 'Vespera' && $chantTone =~ /^solemnis|resurrectionis/ && $votive eq 'Hodie';
 
   # Standard: Add canticle number 230–232 to antiphone like "Antiphone;;230"
   # GABC: Re-assemble Antiphone in format "Antiphone;;'230,1D'"
@@ -685,7 +693,7 @@ sub postprocess_vr(\$$) {
   return unless $$vr;
 
   if (alleluia_required($dayname[0], $votive)) {
-    my ($versicle, $response) = split(/(?=^\s*R\.)/m, $$vr);
+    my ($versicle, $response) = split(/(?=^\s*R\/?\.)/m, $$vr);
     ensure_single_alleluia(\$versicle, $lang);
     ensure_single_alleluia(\$response, $lang);
     $$vr = $versicle . "\n" . $response;
@@ -702,7 +710,9 @@ sub postprocess_short_resp(\@$) {
 
   return $capit if $lang =~ /gabc/i;    # GABC: Deactivated
 
-  if (alleluia_required($dayname[0], $votive)) {
+  if (alleluia_required($dayname[0], $votive)
+    || ($rule =~ /Responsory Breve cum Alleluja/ && $hora =~ /Tertia|Sexta|Nona/))
+  {
     my $rlines = 0;
 
     for (@$capit) {
@@ -714,7 +724,7 @@ sub postprocess_short_resp(\@$) {
         } elsif (/^R\./) {
           ensure_double_alleluia(\$_, $lang);
         }
-      } elsif (/^[VR]\./) {
+      } elsif (/^[VR]\./ && $rule !~ /Responsory Breve cum Alleluja/) {
 
         # V/R following short responsory.
         ensure_single_alleluia(\$_, $lang);

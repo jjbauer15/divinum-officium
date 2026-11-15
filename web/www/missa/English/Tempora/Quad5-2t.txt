@@ -1,11 +1,5 @@
 [Officium]
-Feria Tertia infra Hebdomadam Passionis
-
-[Rule]
-no Gloria
-Suffragium=Ecclesiae,Papa;;
-Prefatio=Quad5
-Super popul
+Tuesday in Passion Week
 
 [Introitus]
 !Ps 26:14

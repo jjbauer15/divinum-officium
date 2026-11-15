@@ -1,10 +1,5 @@
 [Officium]
-Dominica IV Post Pascha
-
-[Rule]
-Gloria
-Credo
-Suffr=Maria3;Ecclesiae,Papa;;
+4e dimanche après Pâques
 
 [Introitus]
 !Ps 97:1; 97:2

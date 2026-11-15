@@ -1,6 +1,2 @@
 [Officium]
-Sabbato secunda infra Hebdomadam IX post Octavam Pentecostes
-
-[Rule]
-Oratio Dominica
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+Samedi (II) de la 9e semaine après l’Octave de la Pentecôte

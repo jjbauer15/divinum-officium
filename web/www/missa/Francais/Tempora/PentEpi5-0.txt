@@ -1,13 +1,7 @@
 @Tempora/Epi5-0
 
 [Officium]
-Dominica V quae superfuit Post Epiphaniam
-
-[Rule]
-Gloria
-Credo
-Prefatio=Trinitate
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+5e dimanche après l’Épiphanie (reporté)
 
 [Introitus]
 @Tempora/Pent23-0

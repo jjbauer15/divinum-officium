@@ -1,11 +1,5 @@
 [Officium]
-Dominica IV in Quadragesima
-
-[Rule]
-no Gloria
-Credo
-Prefatio=Quad
-Suffragium=Sanctorum;Vivis;;
+4e dimanche de Carême
 
 [Introitus]
 !Is 66:10 et 11.

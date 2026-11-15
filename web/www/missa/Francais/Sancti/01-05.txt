@@ -1,13 +1,8 @@
+[Officium]
+Vigile de l’Épiphanie
+
 [Rank]
 In Vigilia Epiphaniæ;;Semiduplex;;5;;ex Sancti/01-01
-
-[Rule]
-CPapaM=Telésphorum;
-ex Sancti/101-01;
-Gloria
-CredoDA
-Prefatio=Nat
-Suffragium=Maria2;;
 
 [Introitus]
 !Sap 18:14-15.

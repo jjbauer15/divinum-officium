@@ -1,11 +1,5 @@
 [Officium]
-Die II infra octavam Pentecostes
-
-[Rule]
-Gloria
-Sequentia
-Credo
-Prefatio=Spiritu
+Lundi de la Pentecôte
 
 [Introitus]
 !Ps 80:17.

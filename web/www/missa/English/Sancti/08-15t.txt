@@ -1,3 +1,6 @@
+[Officium]
+Assumption of the Blessed Virgin Mary
+
 [Rank]
 In Assumptione Beatae Mariae Virginis;;Duplex I classis;;6.5;;ex C11
 
@@ -7,7 +10,7 @@ Credo
 Prefatio=Maria=Assumptione;
 
 [Oratio]
-O God who dost manifest Thine power almighty most chiefly in sparing and showing mercy: multiply upon us Thy mercy: that as we hasten towards Thy promises, Thou mayest make us partakers of the heavenly treasures.
+We beseech thee, O Lord, that thou forgive the sins of thy servants, that we, who are unable to please thee by our actions, may be saved through the intercession of the Mother of thy Son, our Lord.
 $Qui tecum
 
 [Lectio]

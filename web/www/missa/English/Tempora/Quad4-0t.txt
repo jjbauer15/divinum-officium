@@ -1,11 +1,5 @@
 [Officium]
-Dominica IV in Quadragesima
-
-[Rule]
-no Gloria
-Credo
-Prefatio=Quad
-Suffragium=Sanctorum;Vivis;;
+Fourth Sunday of Lent
 
 [Introitus]
 !Isa 66:10-11

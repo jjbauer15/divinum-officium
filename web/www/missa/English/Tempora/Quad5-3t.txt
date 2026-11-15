@@ -1,11 +1,5 @@
 [Officium]
-Feria Quarta infra Hebdomadam Passionis
-
-[Rule]
-no Gloria
-Suffragium=Ecclesiae,Papa;;
-Prefatio=Quad5
-Super popul
+Wednesday in Passion Week
 
 [Introitus]
 !Ps 17:48-49

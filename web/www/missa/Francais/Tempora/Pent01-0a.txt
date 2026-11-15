@@ -1,10 +1,5 @@
 [Officium]
-Dominica I Post Pentecosten
-
-[Rule]
-Gloria
-Credo
-Suffr=Sanctorum;Ecclesiae;Papa;;
+1er dimanche après la Pentecôte
 
 [Introitus]
 !Ps 12:6

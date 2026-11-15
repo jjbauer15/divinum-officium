@@ -1,12 +1,5 @@
 [Officium]
-Feria IV Quattuor Temporum in Adventu
-
-[Rule]
-Oratio Dominica
-no Gloria
-no Credo
-LectioL1
-Suffr=Maria1;Ecclesiae,Papa;;
+Mercredi des Quatre-Temps de l’Avent
 
 [Introitus]
 !Is 45:8.

@@ -5,7 +5,7 @@ use utf8;
 # Divine Office fills the chapters from ordinarium
 $a = 4;
 
-use DivinumOfficium::Directorium qw(dirge);
+use DivinumOfficium::Directorium qw(get_from_directorium dirge);
 
 require "$Bin/specials/capitulis.pl";
 require "$Bin/specials/hymni.pl";
@@ -279,7 +279,10 @@ sub specials {
     }
 
     if ($item =~ /Suffragium/i && $hora =~ /^(?:Laudes|Vespera)$/) {
-      if (!checksuffragium() || $dayname[0] =~ /(Quad5|Quad6)/i) {
+      if ( !checksuffragium()
+        || ($version !~ /Cist/i && $dayname[0] =~ /Quad5/i)
+        || $dayname[0] =~ /Quad6/i)
+      {
         setcomment($label, 'Suffragium', 0, $lang);
         push(@s, "\n");
         setbuild1($item, 'omit');
@@ -339,7 +342,7 @@ sub specials {
     #flag for Litaniae majores for St Marks day: for Easter Sunday (in 1960 also from Easter Monday) to Tuesday,
     my $flag = 0;
 
-    if ($votive eq 'Hodie') {
+    if (!$votive || $votive eq 'Hodie') {
       if ($month == 4 && $day == 25 && ($dayname[0] !~ /Pasc0/ || $dayofweek > 1)) { $flag = 1; }
       if ($month == 4 && $day == 27 && $dayname[0] =~ /Pasc0/ && $dayofweek == 2) { $flag = 1; }    #25 Sunday
       if ($version !~ /1960/ && $month == 4 && $day == 25 && $dayname[0] =~ /Pasc0/ && $dayofweek == 1) { $flag = 1; }
@@ -382,7 +385,7 @@ sub specials {
 
     # Set special conclusion when Office of the Dead follows.
     if ($item =~ /Conclusio/ && $commune !~ /C9/i && $votive !~ /C9/i) {
-      my $dirge = dirge($version, $hora, $day, $month, $year);
+      my $dirge = dirge($version, $hora, $day, $month, $year, $dioecesis);
 
       if (($dirge || ($winner{Rule} =~ /Vesperae Defunctorum/ && $vespera == 3))
         && $hora eq 'Vespera')
@@ -417,7 +420,7 @@ sub setcomment {
   my $prefix = shift;
 
   if ($ind > -1) {
-    if ($comment =~ /Source/i && $votive && $votive !~ /hodie/i) { $ind = 7; }
+    if ($comment =~ /Source/i && $votive && $votive ne 'Hodie') { $ind = 7; }
     $label = translate($label, $lang);
     my %comm = %{setupstring($lang, 'Psalterium/Comment.txt')};
     my @comm = split("\n", $comm{$comment});
@@ -436,7 +439,7 @@ sub setcomment {
 #*** getproprium($name, $lang, $flag, $buidflag)
 # returns $name item from tempora or sancti file
 # if $flag and no item in the proprium checks commune
-# if buildflag is set adds a composing libe to building scrip
+# if buildflag is set adds a composing line to building scrip
 sub getproprium {
 
   my $name = shift;
@@ -532,7 +535,7 @@ sub checkmtv {
   my $version = shift;
   my $winner = shift;
   my %winner = %$winner;
-  ($version =~ /1955|196/ || $winner{Rule} =~ /\;mtv/i) && $winner{Rule} =~ /C[45]/ ? '1' : '';
+  ($version =~ /1955|196[03]/ || $winner{Rule} =~ /\;mtv/i) && $winner{Rule} =~ /C[45]/ ? '1' : '';
 }
 
 #*** getanthoras($lang)
@@ -562,6 +565,12 @@ sub getanthoras {
     : 4;
   $ind++ if $ind < 3 && $version =~ /cist/i;    # Cistercian: shift by 1 except ad Nonam
   if (@ant > 3) { $ant = $ant[$ind]; }
+
+  if ($ant) {
+    my %comment = %{setupstring($lang, "Psalterium/Comment.txt")};
+    my @co = split("\n", $comment{"Source"});
+    setbuild("Antiphonas horas", $co[$c], "subst");
+  }
   return ($ant, $c);
 }
 
@@ -621,10 +630,9 @@ sub getantvers {
 sub getseant {
   my $lang = shift;
   my $w = '';
-
   my $key = sprintf("seant%02i-%02i", $month, $day);
 
-  if (my ($d) = get_from_directorium('stransfer', $version, $year, $key)) {
+  if (my ($d) = get_from_directorium('stransfer', $version, $key, $year)) {
     my %w = %{setupstring($lang, "Tempora/$d.txt")};
     $w = $w{'Ant 3'};
   }
@@ -736,6 +744,8 @@ sub checksuffragium {
   if ($commemoratio) {
     my @r = split(';;', $commemoratio{Rank});
 
+    $ranklimit = 7 if $version =~ /^Trident/;
+
     return 0
       if $r[2] >= $ranklimit
       || $commemoratio{Rank} =~ /in.*Octav/i
@@ -787,11 +797,17 @@ sub replaceNdot {
     $name = $c{Name};
   }
 
-  # Safeguard against Secreta / Postcommunio from missa; switch for Doctor Antiphone
+  # Safeguard against Secreta / Postcommunio from missa; switch for Doctor Antiphone or Viduae Invit
   my @name = split("\n", $name);
 
   if ($s =~ /^[OÓ],?\s|O Doctor optime/ && $name =~ /Ant\=/) {
+
+    # Doctor Antiphone: Casus vocativus
     @name = grep(/Ant\=/, @name);
+  } elsif ($s =~ /^L..*N\.\./ && $name =~ /Invit\=/) {
+
+    # Viduæ Invitatorium: Casus genetivus
+    @name = grep(/Invit\=/, @name);
   } else {
     @name = grep(/Oratio\=/, @name) unless $name !~ /Oratio\=/;
   }

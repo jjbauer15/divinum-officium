@@ -1,11 +1,6 @@
 [Officium]
 Feria Sexta Quattuor temporum
 
-[Rule]
-no Gloria
-Suffragium=Sanctorum;Vivis;;
-Super popul
-
 [Introitus]
 !Sl 24:17-18
 v. Livrai-me, Senhor, das minhas tribulações; vede a minha humilhação e as minhas penas e perdoai-me todos meus pecados.
@@ -32,7 +27,7 @@ _
 !Sl 102:10
 Senhor, nos não castigueis, consoante merecemos, pelos pecados que praticámos: nem nos julgueis, segundo as nossas iniquidades.
 !Sl 78:8-9
-Esquecei-Vos, Senhor, das nossas iniquidades passa- das, apressai-Vos em revestir-nos com vossas misericórdias, pois grande é a nossa miséria. (genuflectir)
+Esquecei-Vos, Senhor, das nossas iniquidades passadas, apressai-Vos em revestir-nos com vossas misericórdias, pois grande é a nossa miséria. (genuflectir)
 V. Auxiliai-nos, ó Deus, nosso Salvador, e, pela glória do vosso nome, livrai-nos, Senhor, e perdoai os nossos pecados por causa do vosso nome.
 
 [Evangelium]
@@ -58,7 +53,7 @@ $Per Dominum
 
 [Super populum]
 !Oração sobre o povo
-v. Oremos. 
+v. Oremos.
 v. Inclinai as vossas cabeças diante de Deus.
 v. Ó Deus de misericórdia, ouvi-nos; e mostrai às nossas almas a luz da vossa graça.
 $Per Dominum

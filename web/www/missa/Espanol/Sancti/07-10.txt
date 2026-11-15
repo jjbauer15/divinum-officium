@@ -1,5 +1,5 @@
 [Officium]
-Ss. Septem Fratrum Martyrum, ac Rufinæ et Secundæ Virginum et Martyrum
+Ss. Siete Hermanos, Mártires, y Rufina y Segunda, Vírgenes y Mártires
 
 [Introitus]
 !Salm. 112:1; 112:9
@@ -19,6 +19,11 @@ Nuestra alma escapó, cual pájaro, del lazo de los cazadores.
 V. Se ha roto el lazo, y nosotros hemos sido liberados; nuestro socorro en el nombre del Señor, que ha hecho el cielo y la tierra. (T.P. Aleluya, Aleluya)
 V. Esta es la verdadera hermandad, que ha triunfado de los pecados del mundo.~
 V. Ha seguido a Cristo; posee la gloria del reino celestial. (Aleluya).
+
+[GradualeP]
+Allelúja, allelúja.
+V. Esta es la verdadera hermandad, que ha triunfado de los pecados del mundo; ha seguido a Cristo, y posee la gloria del reino celestial. Aleluya.
+V. A ti, Señor, alaba el brillante ejército de los mártires. Aleluya.
 
 [Evangelium]
 Continuación del ++ santo Evangelio según San Mateo.

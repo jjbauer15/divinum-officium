@@ -1,6 +1,2 @@
 [Officium]
-Feria Quinta infra Hebdomadam XXII post Octavam Pentecostes
-
-[Rule]
-Oratio Dominica
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+Jeudi de la 22e semaine après l’Octave de la Pentecôte

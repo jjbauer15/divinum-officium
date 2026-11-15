@@ -1,11 +1,6 @@
 [Officium]
 Feria Secunda infra Hebdomadam IV in Quadragesima
 
-[Rule]
-no Gloria
-Suffragium=Sanctorum;Vivis;;
-Super popul
-
 [Introitus]
 !Sl 53:3-4
 v. Ó Deus, pelo vosso nome, salvai-me: e livrai-me com vosso poder. Ó Deus, ouvi a minha oração; abri os vossos ouvidos às orações dos meus lábios.
@@ -33,7 +28,7 @@ _
 !Sl 102:10
 Senhor, nos não castigueis, consoante merecemos, pelos pecados que praticámos: nem nos julgueis, segundo as nossas iniquidades.
 !Sl 78:8-9
-Esquecei-Vos, Senhor, das nossas iniquidades passa- das, apressai-Vos em revestir-nos com vossas misericórdias, pois grande é a nossa miséria. (genuflectir)
+Esquecei-Vos, Senhor, das nossas iniquidades passadas, apressai-Vos em revestir-nos com vossas misericórdias, pois grande é a nossa miséria. (genuflectir)
 V. Auxiliai-nos, ó Deus, nosso Salvador, e, pela glória do vosso nome, livrai-nos, Senhor, e perdoai os nossos pecados por causa do vosso nome.
 
 [Evangelium]
@@ -59,7 +54,7 @@ $Per Dominum
 
 [Super populum]
 !Oração sobre o povo
-v. Oremos. 
+v. Oremos.
 v. Inclinai as vossas cabeças diante de Deus.
 v. Senhor, Vos suplicamos, ouvi benigno a nossa prece e socorrei com vossa protecção aqueles a quem inspirais o desejo da oração.
 $Per Dominum

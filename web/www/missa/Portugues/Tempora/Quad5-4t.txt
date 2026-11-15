@@ -1,12 +1,6 @@
 [Officium]
 Feria Quinta infra Hebdomadam Passionis
 
-[Rule]
-no Gloria
-Suffragium=Ecclesiae,Papa;;
-Prefatio=Quad5
-Super popul
-
 [Introitus]
 !Dan 3:31
 v. Quantos males caíram sobre nós, Senhor, foi com verdadeira justiça que o fizestes, pois pecamos e não obedecemos aos vossos mandamentos; mas agora glorificai o vosso nome e usai para connosco de misericórdia.
@@ -51,7 +45,7 @@ $Per Dominum
 
 [Super populum]
 !Oração sobre o povo
-v. Oremos. 
+v. Oremos.
 v. Inclinai as vossas cabeças diante de Deus.
 v. Senhor, Vos imploramos, sede favorável ao vosso povo, a fim de que, repelindo tudo o que Vos desagrada, lhe advenham as delícias que resultam da prática dos vossos mandamentos.
 $Per Dominum

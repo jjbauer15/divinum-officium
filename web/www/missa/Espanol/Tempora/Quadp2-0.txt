@@ -1,10 +1,5 @@
 [Officium]
-Dominica in Sexagesima
-
-[Rule]
-no Gloria
-Credo
-Prefatio=Trinitate
+Domingo de Sexagésima
 
 [Introitus]
 !Ps 43:23-26

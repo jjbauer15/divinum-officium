@@ -1,10 +1,5 @@
 [Officium]
-Feria Sexta infra Hebdomadam IV in Quadragesima
-
-[Rule]
-no Gloria
-Suffragium=Sanctorum;Vivis;;
-Super popul
+Viernes en la semana IV de Cuaresma
 
 [Introitus]
 !Ps 18:15

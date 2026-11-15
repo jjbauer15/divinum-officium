@@ -1,11 +1,6 @@
 [Officium]
 Feria Quinta infra Hebdomadam IV in Quadragesima
 
-[Rule]
-no Gloria
-Suffragium=Sanctorum;Vivis;;
-Super popul
-
 [Introitus]
 !Sl 104:3-4
 v. Alegre-se o coração daqueles que procuram o Senhor: procurai o Senhor e ficareis cheios de fortaleza: procurai incessantemente a sua presença.
@@ -51,7 +46,7 @@ $Per Dominum
 
 [Super populum]
 !Oração sobre o povo
-v. Oremos. 
+v. Oremos.
 v. Inclinai as vossas cabeças diante de Deus.
 v. Ó Deus, instituidor e guia do vosso povo, afastai dele os pecados que o assaltam, a fim de que, agradando-Vos sempre, esteja certo da vossa protecção.
 $Per Dominum

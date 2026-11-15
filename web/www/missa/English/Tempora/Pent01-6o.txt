@@ -1,8 +1,5 @@
 [Officium]
-Sabbato infra octavam Corporis Christi
+Saturday within the Octave of Corpus Christi
 
 [Officium] (rubrica 196 aut rubrica 1955)
-Sabbato infra Hebdomadam I post Octavam Pentecostes
-
-[Rule]
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+Saturday in the First Week after Pentecost

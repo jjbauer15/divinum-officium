@@ -1,11 +1,5 @@
 [Officium]
-Sabbato in Albis
-
-[Rule]
-ex Pasc0-0;
-Credo
-Sequentia
-Suffr=Ecclesiae,Papa;;
+Saturday in Albis
 
 [Introitus]
 !Ps 104:43

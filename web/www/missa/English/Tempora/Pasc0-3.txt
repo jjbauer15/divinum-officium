@@ -1,11 +1,5 @@
 [Officium]
-Die IV infra octavam Paschae
-
-[Rule]
-ex Pasc0-0;
-Credo
-Sequentia
-Suffr=Ecclesiae,Papa;;
+Wednesday in Easter Week
 
 [Introitus]
 !Matt 25:34

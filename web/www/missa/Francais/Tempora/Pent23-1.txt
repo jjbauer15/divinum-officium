@@ -1,6 +1,2 @@
 [Officium]
-Feria Secunda infra Hebdomadam XXIII post Octavam Pentecostes
-
-[Rule]
-Oratio Dominica
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+Lundi de la 23e semaine après l’Octave de la Pentecôte

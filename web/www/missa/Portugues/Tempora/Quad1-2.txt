@@ -1,11 +1,6 @@
 [Officium]
 Feria Tertia infra Hebdomadam I in Quadragesima
 
-[Rule]
-no Gloria
-Suffragium=Sanctorum;Vivis;;
-Super popul
-
 [Introitus]
 !Sl 89:1-2
 v. Senhor, tendes sido o nosso refúgio de geração em geração. Vós existis desde toda a eternidade e existireis sempre!
@@ -51,7 +46,7 @@ $Per Dominum
 
 [Super populum]
 !Oração sobre o povo
-v. Oremos. 
+v. Oremos.
 v. Inclinai as vossas cabeças diante de Deus.
 v. Que as nossas orações, Senhor, subam até Vós e que toda a espécie do mal seja afastada da vossa Igreja.
 $Per Dominum

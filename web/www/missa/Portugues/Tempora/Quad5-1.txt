@@ -1,12 +1,6 @@
 [Officium]
 Feria Secunda infra Hebdomadam Passionis
 
-[Rule]
-no Gloria
-Suffragium=Ecclesiae,Papa;;
-Prefatio=Quad5
-Super popul
-
 [Introitus]
 !Sl 55:2
 v. Tende misericórdia de mim, Senhor, porque o meu inimigo calca-me aos pés: todos os dias me ataca e persegue.
@@ -57,7 +51,7 @@ $Per Dominum
 
 [Super populum]
 !Oração sobre o povo
-v. Oremos. 
+v. Oremos.
 v. Inclinai as vossas cabeças diante de Deus.
 v. Concedei ao vosso povo, Senhor, Vos suplicamos, a saúde da alma e do corpo, a fim de que, dedicando-se às boas obras, mereça sempre ser assistido com vossa protecção.
 $Per Dominum

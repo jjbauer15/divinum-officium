@@ -1,11 +1,5 @@
 [Officium]
-Dominica XIII Post Pentecosten
-
-[Rule]
-Gloria
-Credo
-Prefatio=Trinitate
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+13e dimanche après la Pentecôte
 
 [Introitus]
 !Ps 73:20,; 73:19; 73:23

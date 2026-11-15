@@ -1,11 +1,5 @@
 [Officium]
-Feria Secunda infra Hebdomadam Passionis
-
-[Rule]
-no Gloria
-Suffragium=Ecclesiae,Papa;;
-Prefatio=Quad5
-Super popul
+Monday in Passion Week
 
 [Introitus]
 !Ps 55:2

@@ -1,6 +1,9 @@
 [Officium]
 Sexta die infra Octavam Ss. Petri et Pauli
 
+[Lectio]
+@Tempora/Pasc7-3
+
 [Offertorium]
 !Salm. 18:5
 Su voz se difunde por toda la tierra; y sus palabras hasta en los confines del orbe.

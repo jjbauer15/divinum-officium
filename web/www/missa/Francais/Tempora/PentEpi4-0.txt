@@ -1,13 +1,7 @@
 @Tempora/Epi4-0
 
 [Officium]
-Dominica IV quae superfuit Post Epiphaniam
-
-[Rule]
-Gloria
-Credo
-Prefatio=Trinitate
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+4e dimanche après l’Épiphanie (reporté)
 
 [Introitus]
 @Tempora/Pent23-0

@@ -1,11 +1,5 @@
 [Officium]
-Sabbato post Cineres
-
-[Rule]
-no Gloria
-Prefatio=Quad
-Suffragium=Sanctorum;Vivis;;
-Super populum
+Sábado después de Ceniza
 
 [Introitus]
 !Ps 29:11

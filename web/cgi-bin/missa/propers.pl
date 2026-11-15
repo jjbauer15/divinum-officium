@@ -10,7 +10,7 @@ use lib "$Bin/..";
 
 use DivinumOfficium::Directorium qw(check_coronatio);
 
-# Defines ScriptFunc and ScriptShortFunc attributes.
+# Defines ScriptFunc attributes.
 use DivinumOfficium::Scripting;
 $a = 4;
 
@@ -293,8 +293,8 @@ sub oratio {
   our @commemoentries;
 
   foreach my $commemo (@commemoentries) {
-    if (!(-e "$datafolder/$lang/$commemo") && $commemo !~ /txt$/i) { $commemo =~ s/$/\.txt/; }
-    my %c = %{setupstring($lang, $commemo)};
+    if (!(-e "$datafolder/Latin/$commemo") && $commemo !~ /txt$/i) { $commemo =~ s/$/\.txt/; }
+    my %c = %{setupstring('Latin', $commemo)};
 
     if (
       $commemo
@@ -317,9 +317,11 @@ sub oratio {
         && ($winner{'Commemoratio Oratio'} !~ /Octav/i || $winner{'Commemoratio Oratio'} =~ /Octav.*?Nativ/i)
       )
       || !($version =~ /(1955|196)/ && $rank >= 5)
+      || world_mission_sunday()
     )
   ) {
     commemoratio('winner', $type, $lang);
+    commemoratio('propagatione', $type, $lang) if world_mission_sunday();
 
     if ($version !~ /196/ || $rank < 5) {
 
@@ -335,13 +337,25 @@ sub oratio {
     $retvalue .= $addconclusio;
     return resolve_refs($retvalue, $lang);
   }
-  $rule .= $1 if ($winner =~ /Sancti/i && $duplex < 3 && $scriptura && $scriptura{Rule} =~ /(Suffr.*?=.*?;;)/i);
-  $rule .= $1 if ($winner =~ /Sancti/i && $duplex < 3 && $commemoratio && $commemoratio{Rule} =~ /(Suffr.*?=.*?;;)/i);
+  $rule .= $1
+    if ( $winner =~ /Sancti/i
+      && $duplex < 3
+      && $scriptura
+      && $scriptura{Rule} =~ /(Suffr.*?=.*?;;)/i
+      && $winner{Rule} !~ /Suffr.*;;/
+      && $commemoratio{Rule} !~ /Suffr.*;;/);
+  $rule .= $1
+    if ( $winner =~ /Sancti/i
+      && $duplex < 3
+      && $commemoratio
+      && $commemoratio{Rule} =~ /(Suffr.*?=.*?;;)/i
+      && $winner{Rule} !~ /Suffr.*;;/);
 
   if ($rule =~ /Suffr.*?=(.*?);;/i) {
     my $sf = $1;
+    $sf =~ s/Maria2\;(Ecclesiæ|Papa)\,/Sanctorum;Maria3,$1,/ if ($month > 2 || ($month == 2 && $day > 1));
     my @sf = split(';', $sf);
-    my %sf = %{setupstring($lang, 'Ordo/Suffragium.txt')};
+    my %suffr = %{setupstring($lang, 'Ordo/Suffragium.txt')};
     my ($sf1, @sf1);
 
     foreach $sf (@sf) {
@@ -350,8 +364,10 @@ sub oratio {
       last if $ctotalnum > 2;
       @sf1 = split(',', $sf);
       my $i = ($dayofweek % @sf1);
-      $sf1[$i] = 'Sanctorum' if ($sf1[$i] =~ /Maria2/i && ($month > 2 || ($month == 2 && $day > 1)));
-      $retvalue .= "_\n" . delconclusio($sf{"$type $sf1[$i]"});
+      my $adlibitum = $suffr{'ad libitum'};
+      $adlibitum =~ s/\s*$//;
+      $suffr{"$type $sf1[$i]"} =~ s/(\!.*)$/$1 ($adlibitum)/m if @sf1 == 3;
+      $retvalue .= "_\n" . delconclusio($suffr{"$type $sf1[$i]"});
     }
   }
   $retvalue .= $addconclusio;
@@ -386,7 +402,7 @@ sub setcc {
   if ($c{Rank} =~ /Dominica/i && $code < 10) {
     $key = 10;
   }    #Dominica=10
-  elsif ($c{Rank} =~ /;;Feria/i && $s{Rank} =~ /;;[23456]/) {
+  elsif ($c{Rank} =~ /;;Feria/i && $c{Rank} =~ /;;[23456]/) {
     $key = 50;
   }    #Feria major=50
   elsif ($c{Rank} =~ /infra Octav/i) {
@@ -429,9 +445,15 @@ sub getcc {
 sub world_mission_sunday {
 
   # Instituted by Pope Pius XI. in 1926
-  $version =~ /Divino|1955|196/
-    && $winner{Rank} =~ /Dominica/i
-    && monthday($day, $month, $year, 1, 0) eq '104-0';
+  # GitHub: #5731 — pinning it to the penultimate Sunday
+  return
+       $version =~ /Divino|1955|196/
+    && $dayofweek == 0
+    && $month == 10
+    && $day >= 18
+    && $day <= 24;
+
+  #&& monthday($day, $month, $year, 1, 0) eq '104-0';
 }
 
 #*** commemoratio($item, $type, $lang)
@@ -460,7 +482,11 @@ sub commemoratio {
     %w = %{officestring($lang, $commemorated)};
     $code = 13;
     $ite = $commemoratio2;
+  } elsif ($item =~ /propagatione/i) {
+    $ite = 'Tempora/10-DUP.txt';
+    %w = %{officestring($lang, $ite)};
   }
+
   my $w = '';
   $w = $w{"Commemoratio $type"} if exists($w{"Commemoratio $type"});
   if ($version =~ /(1955|196)/ && ($w =~ /!.*?(Octav|Dominica)/i && $w !~ /Octav.*?Nativ/i)) { return ''; }
@@ -498,7 +524,7 @@ sub getcommemoratio {
     my $file = $2;
     if ($file =~ /^C[0-9]+$/ && $dayname[0] =~ /Pasc/i) { $file .= 'p'; }
     $file = "$file.txt";
-    if ($file =~ /^C/) { $file = "Commune/$file"; }
+    if ($file =~ /(?:[a-z\s]*\/)?C[0-9]+/) { $file = "Commune/$file"; }
     %c = %{setupstring($lang, $file)};
   } else {
     %$c = {};
@@ -573,7 +599,7 @@ sub getproprium {
     if (
         !$w
       && $commune =~ /Sancti/i
-      && ( $commune{Rank} =~ /;;ex\s*(C[0-9a-z]+)/i
+      && ( $commune{Rank} =~ /;;ex\s*((?:[a-z\s]*\/)?C[0-9a-z]+)/i
         || $commune{Rank} =~ /;;ex\s*(Sancti\/.*?)\s/i)
     ) {
       my $fn = $1;
@@ -606,9 +632,15 @@ sub getfromcommune {
   my $buildflag = shift;
   my $c = '';
 
-  if ($commemoratio{Rule} =~ /ex\s*(C[0-9]+[a-z]*)/) { $c = $1; }
-  if ($commemoratio{Rule} =~ /vide\s*(C[0-9]+[a-z]*|Sancti\/.*?|Tempora\/.*?)(\s|\;)/ && $flag) { $c = $1; }
-  if ($hora =~ /Prima/i && $rule =~ /(ex|vide)\s*(C[0-9]+[a-z]*|Sancti\/.*?|Tempora\/.*?)(\s|\;)/) { $c = $2; }
+  if ($commemoratio{Rule} =~ /ex\s*((?:[a-z\s]*\/)?C[0-9]+[a-z]*)/) { $c = $1; }
+
+  if ($commemoratio{Rule} =~ /vide\s*((?:[a-z\s]*\/)?C[0-9]+[a-z]*|Sancti\/.*?|Tempora\/.*?)(\s|\;)/ && $flag) {
+    $c = $1;
+  }
+
+  if ($hora =~ /Prima/i && $rule =~ /(ex|vide)\s*((?:[a-z\s]*\/)?C[0-9]+[a-z]*|Sancti\/.*?|Tempora\/.*?)(\s|\;)/) {
+    $c = $2;
+  }
   if (!$c) { return; }
 
   if ($c =~ /^C/) {
@@ -704,11 +736,9 @@ sub setalleluia {
 # versions 1956 and 1960 exclude from Ordinarium
 sub checksuffragium {
   if ($rule =~ /no suffragium/i) { return 0; }
-  if (!$dayname[0] || $dayname[0] =~ /Quad5/i) { return 0; }    #christmas, passiontime omit
-  if ($winner =~ /sancti/i && $rank >= 3 && $seasonalflag && $winner !~ /01-05/) { return 0; }
-  if ($commemoratio =~ /sancti/i && $commemoratio{Rank} =~ /;duplex/i && $seasonalflag) { return 0; }
-  if ($winner{Rank} =~ /octav/i && $winner{Rank} !~ /post Octavam/i) { return 0; }
-  if ($duplex > 2 && $version !~ /trident/i && $seasonalflag) { return 0; }
+  if ($winner =~ /sancti/i && $rank >= 3 && $testmode ne 'Temporal' && $winner !~ /01-05/) { return 0; }
+  if ($commemoratio =~ /sancti/i && $commemoratio{Rank} =~ /;duplex/i && $testmode ne 'Temporal') { return 0; }
+  if ($duplex > 2 && $version !~ /trident/i && $testmode ne 'Temporal') { return 0; }
   return 1;
 }
 
@@ -790,7 +820,13 @@ sub replaceNpb {
   my @pb = split(',', $pb);
 
   $pb = ($lang =~ /Latin/i) ? $pb[0] : ($lang =~ /English/i) ? $pb[1] : $pb[2];
-  if ($lang =~ /Latin/i) { $pb =~ s/us$/$e/; }
+  $pb ||= 'N.';
+
+  if ($lang =~ /Latin/i) {
+    $e = 'em' if $e eq 'um' && $pb =~ /e$/;
+    $e = 'e' if $e eq 'o' && $pb =~ /e$/;
+    $pb =~ s/[eo]$/$e/;
+  }
   $s =~ s/N\.$let/$pb/g;
   return $s;
 }
@@ -886,11 +922,11 @@ sub gloriflag {
   my $flag = 1;
   if ($dayofweek == 0) { $flag = 0; }
 
-  if ($rule =~ /no Gloria/i) {
+  if ($rule =~ /no Gloria/i || ($communerule =~ /no Gloria/i && $rule !~ /Gloria/i)) {
     $flag = 1;
   } elsif ($rule =~ /Gloria/ || $communerule =~ /Gloria/i) {
     $flag = 0;
-  } elsif ($votive && $votive =~ /Defunct|C9/i) {
+  } elsif ($votive && $votive =~ /Defunct|C9|C1v/i) {
     $flag = 1;
   } elsif ($winner =~ /Sancti/) {
     $flag = 0;
@@ -944,17 +980,36 @@ sub GloriaM {
 }
 
 sub Credo {
+  our @commemoentries;
   my $flag = 1;
-  if ($dayofweek == 0) { $flag = 0; }
-  if ($rank >= 5 && $winner =~ /Sancti/ && $winner{Rank} !~ /Vigil/i) { $flag = 0; }
 
-  if ( ($winner{Rank} =~ /Octav/i && $winner{Rank} !~ /post Octavam/i)
-    || ($commemoratio{Rank} =~ /Octav/i && $commemoratio{Rank} !~ /post Octavam/i && $version !~ /196/))
-  {
+  if (
+       $dayofweek == 0
+    || ($rank >= 5 && $winner =~ /Sancti/ && $winner{Rank} !~ /Vigil/i)
+    || ($winner{Rank} =~ /Octav/i && $winner{Rank} !~ /post Octavam/i && $winner{Rank} !~ /Simplex/i)
+    || ( $commemoratio{Rank} =~ /Octav/i
+      && $commemoratio{Rank} !~ /post Octavam/i
+      && $commemoratio{Rank} !~ /Simplex/i
+      && $version !~ /196/)
+  ) {
     $flag = 0;
+  } elsif (@commemoentries) {
+    foreach my $commemo (@commemoentries) {
+      if (!(-e "$datafolder/Latin/$commemo") && $commemo !~ /txt$/i) { $commemo =~ s/$/\.txt/; }
+      my %c = %{setupstring('Latin', $commemo)};
+
+      if ( (($c{Rank} =~ /Octav/i && $c{Rank} !~ /post Octavam/) || $c{Rule} =~ /(?<!no )Credo/i)
+        && $c{Rank} !~ /Simplex/i
+        && $version !~ /196/)
+      {
+        $flag = 0;
+        setbuild1("Credo", "ratione $commemo");
+        last;
+      }
+    }
   }
 
-  if ($rule =~ /no Credo/i) {
+  if ($rule =~ /no Credo/i || ($communerule =~ /no Credo/i && $rule !~ /Credo/i)) {
     $flag = 1;
   } elsif ($rule =~ /Credo/i || $communerule =~ /Credo/i) {
     $flag = 0;
@@ -983,12 +1038,18 @@ sub graduale : ScriptFunc {
   my $lang = shift;
   my $t = '';
   $t = getitem('Graduale', $lang);
+  our $votive;
 
-  if (exists($winner{Sequentia})) {
-    $t .= "_\n!!Sequentia\n" . getitem('Sequentia', $lang);
-  } elsif ($communerule =~ /Sequentia/i && exists($commune{Sequentia})) {
-    my %c = columnsel($lang) ? %commune : %commune2;
-    $t .= "_\n!!Sequentia\n" . $c{Sequentia};
+  # Rubr. 321/470: Sequentia omittitur in Missis votivis; Dies Irae per n.399
+  my $votivaSinSeq = ($votive && $votive ne 'Hodie' && $votive !~ /Defunct|C9/i);
+
+  unless ($votivaSinSeq) {
+    if (exists($winner{Sequentia})) {
+      $t .= "_\n!!Sequentia\n" . getitem('Sequentia', $lang);
+    } elsif ($communerule =~ /Sequentia/i && exists($commune{Sequentia})) {
+      my %c = columnsel($lang) ? %commune : %commune2;
+      $t .= "_\n!!Sequentia\n" . $c{Sequentia};
+    }
   }
   return $t;
 }
@@ -996,6 +1057,7 @@ sub graduale : ScriptFunc {
 sub evangelium : ScriptFunc {
   my $lang = shift;
   my $t = getitem('Evangelium', $lang);
+  $t =~ s/\s*¶//;
   our ($rule, $version);
 
   if ($t && $t !~ /^\s*$/) {
@@ -1026,6 +1088,22 @@ sub prefatio : ScriptFunc {
 
   my $lang = shift;
   my %pr = %{setupstring($lang, 'Ordo/Prefationes.txt')};
+  my %prw = (columnsel($lang)) ? %winner : %winner2;
+
+  unless ($rule =~ /Prefatio=/i || $communerule =~ /Prefatio/i) {
+    foreach my $commemo (@commemoentries) {
+      if (!(-e "$datafolder/Latin/$commemo") && $commemo !~ /txt$/i) { $commemo =~ s/$/\.txt/; }
+      my %comlat = %{setupstring('Latin', $commemo)};
+      my %com = %{setupstring($lang, $commemo)};
+
+      if ($com{Rule} =~ /Prefatio=([a-z0-9]+)(=.*?;)?/i || $comlat{Rule} =~ /Prefatio=([a-z0-9]+)(=.*?;)?/i) {
+        $rule .= "\nPrefatio=$1$2";
+        $prw{Rule} .= "\nPrefatio=$1$2";
+        last;
+      }
+    }
+  }
+
   my $name =
       ($version =~ /(1955|196)/ && $rule =~ /Prefatio1960=([a-z0-9]+)/i) ? $1
     : ($rule =~ /Prefatio=([a-z0-9]+)/i || $communerule =~ /Prefatio=([a-z0-9]+)/i) ? $1
@@ -1043,7 +1121,7 @@ sub prefatio : ScriptFunc {
     : ($dayofweek == 0) ? 'Trinitate'
     : 'Communis';
   my $pref = $pr{$name};
-  my %prw = (columnsel($lang)) ? %winner : %winner2;
+
   my $rr = $prw{Rule};
 
   if ($rr =~ /prefatio=(.*?)=(.*?);/i) {
@@ -1128,7 +1206,12 @@ sub AgnusHook {
 sub CheckQuiDixisti { our $votive =~ /Defunct|C9/i || our $rule =~ /no Qui Dixisti/i; }
 sub CheckPax { !(our $solemn) || our $votive =~ /Defunct|C9/i || our $rule =~ /no Pax/i; }
 sub CheckBlessing { our $votive =~ /Defunct|C9/i || our $rule =~ /no Benedictio/i; }
-sub CheckUltimaEv { our $rule =~ /no Ultima Evangelium/i; }
+
+# No UltimaEv on Corpus Christi if followed by procesion which is assumed after solemn mass.
+sub CheckUltimaEv {
+  our $rule =~ /no Ultima Evangelium/i
+    || (our $solemn && our $version =~ /196/ && our $winner =~ /Pent01\-4/);
+}
 
 sub communio : ScriptFunc {
   my $lang = shift;
@@ -1163,7 +1246,12 @@ sub itemissaest : ScriptFunc {
   my $lang = shift;
   my $text = prayer('IteMissa', $lang);
   my @text = split("\n", $text);
-  my $benedicamus = (gloriflag() && $version !~ /196/) || ($rule =~ /^\s*Benedicamus Domino\s*$/mi);
+
+  # Benedicamus Domino also in rubrics 1960 before Corpus Christi procession after Solemn Mass
+  my $benedicamus =
+       (gloriflag() && $version !~ /196/)
+    || ($rule =~ /^\s*Benedicamus Domino\s*$/mi)
+    || (our $solemn && $version =~ /196/ && our $winner =~ /Pent01\-4/);
 
   return ($dayname[0] =~ /Pasc0/i) ? "$text[2]\n$text[3]" :    # Ite, missa est, alleluia, alleluia.
     ($votive =~ /Defunct|C9/i) ? "$text[6]\n$text[7]" :        # Requiescant in pace.
@@ -1190,13 +1278,17 @@ sub Ultimaev : ScriptFunc {
 
   my %win = columnsel($lang) ? %winner : %winner2;
   our @commemoentries;
+  our $absolutio;
+
+  # Rubr. 510e: no Last Gospel when absolution over coffin/catafalque follows
+  return '' if ($absolutio);
   my (%com, %comlat);
 
   foreach my $commemo (@commemoentries) {
     if (!(-e "$datafolder/$lang/$commemo") && $commemo !~ /txt$/i) { $commemo =~ s/$/\.txt/; }
     %comlat = %{officestring('Latin', $commemo)};
     %com = $lang eq 'Latin' ? %comlat : %{officestring($lang, $commemo)};
-    if (exists($com{Evangelium}) && $com{Rule} !~ /Evangelium non appropriatum/i) { last; }
+    if (exists($com{Evangelium}) && $comlat{Rule} !~ /Evangelium non appropriatum/i) { last; }
   }
 
   # Before Divino Afflatu, only Sundays, Ferias with proper Gospel and Vigil were commemorated

@@ -1,14 +1,8 @@
 [Officium]
-Feria Secunda Majoris Hebdomadæ
+Lunes Santo
 
 [Officium] (rubrica 1955 aut rubrica 196)
-Feria Secunda Hebdomadæ Sanctæ
-
-[Rule]
-no Gloria
-Suffragium=Ecclesiae,Papa;;
-Prefatio=Quad5
-Super popul
+Lunes Santo
 
 [Introitus]
 !Ps 34:1-2

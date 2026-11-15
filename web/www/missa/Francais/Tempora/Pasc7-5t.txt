@@ -1,11 +1,5 @@
 [Officium]
-Feria Sexta Quattuor Temporum Pentecostes
-
-[Rule]
-Gloria
-Sequentia
-Credo
-Prefatio=Spiritu
+Vendredi des Quatre-Temps de la Pentecôte
 
 [Introitus]
 !Ps 70:8 70:23

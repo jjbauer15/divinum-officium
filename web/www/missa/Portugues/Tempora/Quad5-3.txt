@@ -1,12 +1,6 @@
 [Officium]
 Feria Quarta infra Hebdomadam Passionis
 
-[Rule]
-no Gloria
-Suffragium=Ecclesiae,Papa;;
-Prefatio=Quad5
-Super popul
-
 [Introitus]
 !Sl 17:48-49
 v. Fostes Vós, que me livrastes, Senhor, do jugo dum povo irritado. Livrar-me-eis também dos meus adversários: e defender-me-eis do homem iníquo.
@@ -32,7 +26,7 @@ _
 !Sl 102:10
 Senhor, nos não castigueis, consoante merecemos, pelos pecados que praticámos: nem nos julgueis, segundo as nossas iniquidades.
 !Sl 78:8-9
-Esquecei-Vos, Senhor, das nossas iniquidades passa- das, apressai-Vos em revestir-nos com vossas misericórdias, pois grande é a nossa miséria. (genuflectir)
+Esquecei-Vos, Senhor, das nossas iniquidades passadas, apressai-Vos em revestir-nos com vossas misericórdias, pois grande é a nossa miséria. (genuflectir)
 V. Auxiliai-nos, ó Deus, nosso Salvador, e, pela glória do vosso nome, livrai-nos, Senhor, e perdoai os nossos pecados por causa do vosso nome.
 
 [Evangelium]
@@ -58,7 +52,7 @@ $Per Dominum
 
 [Super populum]
 !Oração sobre o povo
-v. Oremos. 
+v. Oremos.
 v. Inclinai as vossas cabeças diante de Deus.
 v. Escutai as nossas súplicas, ó Deus omnipotente, e, àqueles a quem permitis confiem na vossa piedade, concedei benigno o efeito da vossa habitual misericórdia.
 $Per Dominum

@@ -1,10 +1,5 @@
 [Officium]
-In Ascensione Domini
-
-[Rule]
-Gloria
-Credo
-Prefatio=Ascensionis
+Ascension of the Lord
 
 [Introitus]
 !Acts 1:11

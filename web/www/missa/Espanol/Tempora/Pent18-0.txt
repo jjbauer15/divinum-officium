@@ -1,11 +1,5 @@
 [Officium]
-Dominica XVIII Post Pentecosten
-
-[Rule]
-Gloria
-Credo
-Prefatio=Trinitate
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+Domingo XVIII después de Pentecostés
 
 [Introitus]
 !Eccli 36:18

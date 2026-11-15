@@ -1,10 +1,5 @@
 [Officium]
-Dominica V Post Pascha
-
-[Rule]
-Gloria
-Credo
-Suffr=Maria3;Ecclesiae,Papa;;
+5e dimanche après Pâques
 
 [Introitus]
 !Isa 48:20

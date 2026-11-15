@@ -1,10 +1,5 @@
 [Officium]
-Dominica IV Adventus
-
-[Rule]
-no Gloria
-Credo
-Suffr=Maria1;Ecclesiae,Papa;;
+Fourth Sunday of Advent
 
 [Introitus]
 !Isa 45:8

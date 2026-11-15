@@ -1,10 +1,5 @@
 [Officium]
-Feria Secunda in Rogationibus
-
-[Rule]
-no Gloria
-no Credo
-Suffr=Maria3;Ecclesiae,Papa;;
+Rogation Monday
 
 [Introitus]
 !Ps 17:7

@@ -1,10 +1,5 @@
 [Officium]
-Dominica II Post Pascha
-
-[Rule]
-Gloria
-Credo
-Suffr=Maria3;Ecclesiae,Papa;;
+Second Sunday after Easter
 
 [Introitus]
 !Ps 32:5-6

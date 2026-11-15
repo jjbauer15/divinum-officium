@@ -1,13 +1,5 @@
 [Officium]
-Sabbato Quattuor Temporum Quadrigeismæ
-
-[Rule]
-no Gloria
-Suffragium=Sanctorum;Vivis;;
-Super popul
-(si rubrica 1960) celebranda aut forma longior aut forma brevior
-(si rubrica 1960 et missa brevior) LectioL1
-LectioL5
+Samedi des Quatre-Temps de Carême
 
 [Introitus]
 !Ps 87:3

@@ -1,11 +1,5 @@
 [Officium]
-Dominica II in Quadragesima
-
-[Rule]
-no Gloria
-Credo
-Prefatio=Quadragesima
-Suffragium=Sanctorum;Vivis;;
+Domingo II de Cuaresma
 
 [Introitus]
 !Ps 24:6, 3, 22

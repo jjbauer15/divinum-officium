@@ -1,10 +1,5 @@
 [Officium]
-Dominica I Adventus
-
-[Rule]
-no Gloria
-Credo
-Suffr=Maria1;Ecclesiae,Papa;;
+1er dimanche de l’Avent
 
 [Introitus]
 !Ps 24:1-3.

@@ -1,13 +1,7 @@
 @Tempora/Epi6-0
 
 [Officium]
-Dominica VI quae superfuit Post Epiphaniam
-
-[Rule]
-Gloria
-Credo
-Prefatio=Trinitate
-Suffr=Sanctorum;Maria3,Ecclesiae,Papa;;
+6e dimanche après l’Épiphanie (reporté)
 
 [Introitus]
 @Tempora/Pent23-0

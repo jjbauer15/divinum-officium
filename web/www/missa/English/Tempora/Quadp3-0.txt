@@ -1,10 +1,5 @@
 [Officium]
-Dominica in Quinquagesima
-
-[Rule]
-no Gloria
-Credo
-Prefatio=Trinitate
+Quinquagesima Sunday
 
 [Introitus]
 !Ps 30:3-4

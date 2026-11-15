@@ -1,11 +1,5 @@
 [Officium]
-Feria Sexta infra Hebdomadam Passionis
-
-[Rule]
-no Gloria
-Suffragium=Ecclesiae,Papa;;
-Prefatio=Quad5
-Super popul
+Friday in Passion Week
 
 [Introitus]
 !Ps 30:10, 16, 18

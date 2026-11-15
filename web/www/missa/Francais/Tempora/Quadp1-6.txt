@@ -1,10 +1,5 @@
 [Officium]
-Sabbato infra Hebdomadam Septuagesimae
-
-[Rule]
-vide Quadp1-0
-no Gloria
-Suffragium=Maria2;Papa,Ecclesia;;
+Samedi de la semaine de la Septuagésime
 
 [Graduale]
 @Tempora/Quadp1-0:GradualeF
