@@ -817,34 +817,8 @@ sub lectio : ScriptFunc {
   if ($nocturn == 1) {
     if ($rule =~ /Lectio1 (Oct|Temp)Nat/i) {
 
-      #Lectio1 OctNat/TempNat: special rule for Dec 29 through Jan 05
-      my %temp;
-      setbuild2("subst: Lectiones in I Nocturno ex Tempora Nativitatis") if $num == 1;
+      %w = resolveTempNat(\%w, $lang, $num);
 
-      if ($month == 12 && $day < 29) {
-
-        # GitHub3539: in 1960 rubrics, Scripture on Sunday (26-28) comes from Nativity
-        %temp = %{officestring($lang, subdirname('Sancti', $version) . "12-25.txt")};
-      } else {
-
-        my $tfile =
-          subdirname('Tempora', $version) . sprintf("Nat%02i", $day) . ($version =~ /Trident/i ? "o.txt" : ".txt");
-        my $t = get_from_directorium('tempora', $version, $tfile);
-        $tfile = $t || $tfile;
-
-        %temp = %{officestring($lang, $tfile)};
-
-        if ($rule =~ /12 lectiones/) {
-          my %scrip = %temp;
-          $temp{"Lectio$_"} = lectiones_ex3_fiunt4(\%scrip, $_) foreach (1 .. 4);
-          $temp{"Responsory$num"} = $w{"Responsory$num"};
-          setbuild2("Lectiones ex 3 fiunt 4") if $num == 1;
-        }
-      }
-      $temp{'Lectio2'} .= $temp{'Lectio3'} if (contract_scripture(2));
-
-      $w{"Lectio$num"} = $temp{"Lectio$num"};
-      $w{"Responsory$num"} = $temp{"Responsory$num"};
     } elsif ($rule =~ /Lectio1 tempora/i && exists($scriptura{"Lectio1"})) {
 
       # Tridentine: De Dñica infra Oct. in quamcumque diem Octavæ inciderit, fit Officium
@@ -1003,20 +977,26 @@ sub lectio : ScriptFunc {
     my %com = (columnsel($lang)) ? %commune : %commune2;
     my $lecnum = "Lectio$num";
 
-    if ($rule =~ qr/in $nocturn Nocturno Lectiones ex (Commune|C\d+[a-z]*) in (\d+) loco/i) {
+    if ($rule =~ qr/in $nocturn Nocturno Lectiones ex (Commun[ei]|C\d+[a-z]*) in (\d+) loco/i) {
       my $loco = $2;
-      %com = %{setupstring($lang, subdirname('Commune', $version) . "$1.txt")} unless ($1 eq 'Commune');
+      %com = %{setupstring($lang, subdirname('Commune', $version) . "$1.txt")} unless ($1 =~ /^Commun[ei]$/i);
       $lecnum .= " in $loco loco" if $loco > 1;
       $lect = $com{$lecnum};
 
       if ($w && $num % ($rule =~ /12 lectiones/i ? 4 : 3) == 1) {
-        setbuild2("Lectio$num in $loco loco ex $com{Officium}");
+        my $comName = $com{'Officium'};
+        $comName =~ s/Commune/ex Communi/;
+        $comName =~ s/^In/ut in/;
+        setbuild2("Lectio$num in $loco loco $comName");
       }
     } elsif (exists($com{$lecnum})) {
       $lect = $com{$lecnum};
 
       if ($lect && $num % ($rule =~ /12 lectiones/i ? 4 : 3) == 1) {
-        setbuild2("Lectio$num ex $commune{Officium}");
+        my $comName = $commune{Officium};
+        $comName =~ s/Commune/ex Communi/;
+        $comName =~ s/^In/ut in/;
+        setbuild2("Lectio$num $comName");
       }
     }
 
@@ -1050,7 +1030,7 @@ sub lectio : ScriptFunc {
       $lect = lectiones_ex3_fiunt4(\%scrip, $num);
       setbuild2("Lectiones ex 3 fiunt 4") if $num == 1;
     } else {
-      setbuild2("Lectiones in I nocturno ex scriptura") if ($lect = $scrip{"Lectio$num"}) && $num == 1;
+      setbuild2("Lectiones in I nocturno de Scriptura occurrente") if ($lect = $scrip{"Lectio$num"}) && $num == 1;
     }
 
     # More elegent fix #3932 and also #5033/#5027:
@@ -1083,7 +1063,10 @@ sub lectio : ScriptFunc {
     $lect = $c{"Lectio$num"};
 
     if ($lect && $num % ($rule =~ /12 lectiones/i ? 4 : 3) == 1) {
-      setbuild2("Lectiones in " . "I" x $nocturn . " Nocturno ex $commune{Officium}");
+      my $comName = $commune{Officium};
+      $comName =~ s/Commune/ex Communi/;
+      $comName =~ s/^In/ut in/;
+      setbuild2("Lectiones in " . "I" x $nocturn . " Nocturno $comName");
     }
 
     if (contract_scripture($num)) {
@@ -1307,7 +1290,7 @@ sub lectio : ScriptFunc {
     } else {
 
       # Contracted legend for commemoratio
-      my $w1 = %w;
+      my %w1 = %w;
       if ($version =~ /newcal/i && !exists($w{Lectio5})) { %w = (columnsel($lang)) ? %commune : %commune2; }
       my $i = 5;
 
@@ -1490,7 +1473,7 @@ sub lectiones_ex3_fiunt4 {
   # split 3 lessons into 4
   my @scrips = ();
 
-  for my $l0 (1 .. 3) {
+  for my $l0 (1 .. 4) {
     if ($scrip{"Lectio$l0"} !~ /¶/) {
       my $cc = $scrip{"Lectio$l0"};
       push(@scrips, $cc);
@@ -1576,7 +1559,7 @@ sub gettype1960 {
     } elsif ($rank < 5) {
       $type = LT1960_SANCTORAL;
     }
-  } elsif ($version =~ /monastic/i && $votive !~ /(C9|Defunctorum)/i) {
+  } elsif ($version =~ /monastic/i && $votive !~ /(C9|Defunctorum)/i && $commune !~ /C9/) {
     if ($rank < 2 || ($dayname[1] =~ /(feria|vigilia|die)/i && $dayname[1] !~ /infra octavam/i)) {
       $type = LT1960_FERIAL;
     } elsif ($dayname[1] =~ /infra octavam/i) {
@@ -1714,6 +1697,49 @@ sub ant_matutinum_paschal {
   @psalmi;
 }
 
+sub resolveTempNat {
+
+  my $w = shift;
+  my $lang = shift;
+  my $num = shift;
+  my $buildflag = shift;
+  my %w = %$w;
+
+  our ($month, $day, $version);
+
+  #Lectio1 OctNat/TempNat: special rule for Dec 29 through Jan 05
+  my %temp;
+  setbuild2("subst: Lectiones in I Nocturno ex Tempora Nativitatis") if $num == 1 && !$buildflag;
+
+  if ($month == 12 && $day < 29) {
+
+    # GitHub3539: in 1960 rubrics, Scripture on Sunday (26-28) comes from Nativity
+    %temp = %{officestring($lang, subdirname('Sancti', $version) . "12-25.txt")};
+  } else {
+
+    my $tfile =
+      subdirname('Tempora', $version) . sprintf("Nat%02i", $day) . ($version =~ /Trident/i ? "o.txt" : ".txt");
+    $tfile =~ s/o\.txt/.txt/ if $version =~ /Monastic/i && !-e ($tfile);
+    my $t = get_from_directorium('tempora', $version, $tfile);
+    $tfile = $t || $tfile;
+
+    %temp = %{officestring($lang, $tfile)};
+
+    if ($rule =~ /12 lectiones/) {
+      my %scrip = %temp;
+      $temp{"Lectio$_"} = lectiones_ex3_fiunt4(\%scrip, $_) foreach (1 .. 4);
+      $temp{"Responsory$num"} = $w{"Responsory$num"};
+      setbuild2("Lectiones ex 3 fiunt 4") if $num == 1;
+    }
+  }
+  $temp{'Lectio2'} .= $temp{'Lectio3'} if (contract_scripture(2));
+
+  $w{"Lectio$num"} = $temp{"Lectio$num"};
+  $w{"Responsory$num"} = $temp{"Responsory$num"};
+
+  return %w;
+}
+
 #*** initiarule($month, $day, $year)
 # returns the key from the proper Str$ver$year table for the date
 sub initiarule {
@@ -1742,6 +1768,10 @@ sub resolveitable {
   my %w = %$w;
   my (%winit, @file, $lim, $start, $i);
 
+  our (%tempora, %saint);
+
+  my $wRule = $winner =~ /Tempora/ ? $tempora{Rule} : $saint{Rule};
+
   if ($file =~ /\~H$/) {
 
     # Tridentine: Transfer of Historia to Feria only
@@ -1761,12 +1791,12 @@ sub resolveitable {
     my $replace = $file =~ /\~R$/ ? 1 : 0;    # if we have a ~R(eplace) rule
     $file =~ s/~[ABR]$//;                     # remove ~A(fter) or ~B(efore) or ~R(eplace) from the end of the string
     @file = split('~', $file);                # gather the transfered intias
-    $lim = $rule =~ /12 lect/
-      ? 4                                                 # Monastic 3 Nocturns up to 4 transferals
-      : $rule =~ /9 lect/ || $winner =~ /tempora/i ? 3    # Roman 3 Nocturns or Tempora, allow up to 3 transferals
-      : $rule !~ /1 et 2 lect/ ? 2                        # Simplex with single lesson of Saint
-      : 1;                                                # Simplex with 2 lessons for Saint
-    $start = 1;                                           # in general, start at 1
+    $lim = $wRule =~ /12 lect/
+      ? 4                                                  # Monastic 3 Nocturns up to 4 transferals
+      : $wRule =~ /9 lect/ || $winner =~ /tempora/i ? 3    # Roman 3 Nocturns or Tempora, allow up to 3 transferals
+      : $wRule !~ /1 et 2 lect/ ? 2                        # Simplex with single lesson of Saint
+      : 1;                                                 # Simplex with 2 lessons for Saint
+    $start = 1;                                            # in general, start at 1
 
     if ($initia && !$replace)
     {    # if we have an (unreplaced) inita on the day already (so we put the transferred afterwards)
@@ -1800,10 +1830,14 @@ sub resolveitable {
     $lim = 1;      # in general allow 1 transfer and
     $start = 2;    # put the actual days in second place
 
-    if (@file > 1 && !($rule !~ /(9|12) lectiones/i && $winner =~ /Sancti/i)) {
-      $lim = 2;
-      $start = 3;
-    } # if there is more than 1 transferal which is not impeded by a Sanctoral office of 3 lections, allow 2 and put the actual day inita at 3
+    if (@file > 1 && !($wRule !~ /(9|12) lectiones/i && $winner =~ /Sancti/i)) {
+
+      # if there is more than 1 transferal which is not impeded by a Sanctoral office of 3 lections,
+      # allow 2 or 3 and put the actual day inita after
+      $lim = $wRule =~ /12 lect/ ? 3 : 2;
+      $lim = (($lim + @file) - abs($lim - @file)) / 2;    # Minimum value function without external lib
+      $start = $lim + 1;
+    }
 
     if (exists($w{'Lectio2'})) {
       %winit = %w;
@@ -1812,7 +1846,7 @@ sub resolveitable {
     }
     $i = 1;
 
-    while ($start < 4) {    # first fill the actual day's inita at their appropriate place
+    while ($start < ($wRule =~ /12 lect/ ? 5 : 4)) {    # first fill the actual day's inita at their appropriate place
       %w = tferifile(\%w, \%winit, $start, $i, $lang);
       $i++;
       $start++;
@@ -1820,7 +1854,7 @@ sub resolveitable {
     $i = 1;
     $start = 1;
 
-    while (@file && $i <= $lim) {    # second, fill the transfers beforehand
+    while (@file && $i <= $lim) {                       # second, fill the transfers beforehand
       $file = shift(@file);
       %winit = %{setupstring($lang, subdirname('Tempora', $version) . "$file.txt")};
       %w = tferifile(\%w, \%winit, $start, 1, $lang);
@@ -1892,14 +1926,14 @@ sub StJamesRule {
 }
 
 sub prevdayl1 {
-  my @monthtab = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31.30, 31);
-  if (leapyear($year)) { $month[1] = 29; }
+  my @monthtab = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31);
+  if (leapyear($year)) { $monthtab[1] = 29; }
   my $s = shift;
   my @s = split(',', $s);
   $s = $s[0];
   my $d = $day - 1;
   my $m = $month;
-  if ($day = 0) { $m--; $d = $monthtab[$m - 1]; }
+  if ($d == 0) { $m--; $d = $monthtab[$m - 1]; }
   my $kd = sprintf("%02i-%02i", $m, $d);
   my %w1 = %{setupstring($lang, subdirname('Sancti', $version) . "$kd.txt")};
   my $l = $w1{Lectio1};
