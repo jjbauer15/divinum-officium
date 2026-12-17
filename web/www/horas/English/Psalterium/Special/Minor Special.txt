@@ -466,6 +466,43 @@ R. I will sleep, and I will rest.
 &Gloria1
 R. In peace in the selfsame * I will sleep, and I will rest.
 
+[Hymnus Completorium Quad]
+O Christ, who art the light and day,
+Thou dost unveil the darkness of night;
+Thou art believed to be the Light of light,
+Proclaiming the blessed light.
+_
+We beseech thee, O holy Lord,
+Defend us in this night:
+Let our rest be in thee,
+Grant us a quiet night.
+_
+Let no heavy sleep rush upon us,
+Nor the enemy steal upon us,
+Nor the flesh, consenting unto him,
+Set us guilty before thee.
+_
+Let our eyes take their sleep,
+Let our heart ever watch unto thee:
+Let thy right hand protect
+The servants who love thee.
+_
+Look upon us, O our defender,
+Restrain those who lie in wait,
+Govern thy servants,
+Whom thou hast purchased with thy blood.
+_
+Remember us, O Lord,
+In this burdensome body:
+Thou who art the defender of the soul,
+Be present with us, O Lord.
+_
+Grant this, O Father almighty,
+Through Jesus Christ the Lord,
+Who with thee for ever
+Reigneth with the Holy Ghost.
+Amen.
+
 [Hymnus Completorium Pasch] (rubrica Ordo Praedicatorum)
 @Tempora/Pasc5-4:HymnusM Vespera:1-20
 @Psalterium/Special/Major Special:HymnusM Pasch Vespera:31-40
@@ -478,7 +515,12 @@ _
 [Hymnus Completorium Pent] (rubrica Ordo Praedicatorum)
 @Tempora/Pasc5-4:HymnusM Vespera:1-20
 @Tempora/Pasc7-0:Hymnus Laudes:26-30
-*
+_
+* Praise be to the Father with the Son,
+And likewise to the Holy Paraclete:
+And may the Son send upon us
+The gift of the Holy Ghost.
+Amen.
 
 [Versum 4]
 V. Keep us, Lord, as the apple of thine eye.
@@ -486,3 +528,22 @@ R. Protect us under the shadow of thy wings.
 
 [Ant 4]
 Protect us, * Lord, while we are awake and safeguard us while we sleep; that we may keep watch with Christ, and rest in peace.
+
+[Ant 4 Quad]
+Watch over us, * eternal Saviour, lest the cunning tempter seize us: for thou art become our everlasting helper.
+
+[Ant 4 Quad3]
+In the midst of life we are in death: whom do we seek as a helper but thee, O Lord, who for our sins art justly angered? * Holy God, holy mighty One, holy and merciful Saviour, deliver us not unto bitter death.
+V. Cast us not off in the time of old age; when our strength shall fail, forsake us not, O Lord. Holy God, holy mighty One, holy and merciful Saviour, deliver us not unto bitter death.
+
+[Ant 4 Quad5]
+O King, glorious among thy saints, who art ever to be praised and yet art beyond all telling: thou art in us, O Lord, and thy holy name is called upon us: forsake us not, O our God: that in the day of judgment thou mayest vouchsafe to place us among thy saints and thine elect, O blessed King.
+
+[Ant 4 Pasch]
+Alleluia. The Lord is risen, alleluia: as he said unto you, alleluia, alleluia.
+
+[Ant 4 Asc]
+Alleluia. Christ ascending on high, alleluia, led captivity captive, alleluia, alleluia.
+
+[Ant 4 Pent]
+Alleluia. The Spirit, the Paraclete, alleluia, will teach you all things, alleluia, alleluia.
